@@ -1,24 +1,54 @@
 .footer {
   position: relative;
+  isolation: isolate;
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-top: 24px;
-  padding: 55px 17px 12px;
+  min-height: clamp(150px, 27vw, 200px);
+  margin: 24px -12px -12px;
+  padding: 0 29px 22px;
+  overflow: hidden;
   color: var(--color-muted);
   font-size: 11px;
+  background: transparent;
 }
 
 .footer::before {
+  content: "";
   position: absolute;
-  top: -6px;
-  right: -13px;
-  left: -13px;
-  height: 64px;
-  background: url('../assets/generated/footer-divider.png') center top / 100% 100% no-repeat;
-  content: '';
-  opacity: 0.45;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(25, 38, 35, 0.10) 0%,
+      rgba(17, 27, 26, 0.22) 48%,
+      rgba(9, 15, 14, 0.48) 100%
+    ),
+    url("../assets/generated/footer-forest-ruins.webp");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% auto;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.04) 38px,
+    rgba(0, 0, 0, 0.20) 88px,
+    rgba(0, 0, 0, 0.62) 145px,
+    #000 220px
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.04) 38px,
+    rgba(0, 0, 0, 0.20) 88px,
+    rgba(0, 0, 0, 0.62) 145px,
+    #000 220px
+  );
 }
 
 .footer > * {
@@ -34,14 +64,44 @@
   color: var(--color-cream);
 }
 
-@media (max-width: 560px) {
+@media (max-width: 850px) {
   .footer {
-    flex-direction: column;
-    gap: 7px;
-    padding-top: 45px;
+    min-height: 250px;
   }
 
   .footer::before {
-    height: 46px;
+    background-size: cover;
+    background-position: right bottom;
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      rgba(0, 0, 0, 0.10) 35px,
+      rgba(0, 0, 0, 0.45) 95px,
+      #000 175px
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      rgba(0, 0, 0, 0.10) 35px,
+      rgba(0, 0, 0, 0.45) 95px,
+      #000 175px
+    );
+  }
+}
+
+@media (max-width: 560px) {
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 7px;
+    min-height: 220px;
+    margin: 16px -7px -7px;
+    padding: 0 24px 17px;
+  }
+
+  .footer::before {
+    background-position: right bottom;
   }
 }
