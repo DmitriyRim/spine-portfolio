@@ -2,7 +2,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { site } from '../data/portfolio'
 import { useLanguage } from '../i18n/useLanguage'
 import { LanguageSwitcher } from './LanguageSwitcher'
-import leafMark from '../assets/generated/leaf-mark.png'
+import leafMark from '../assets/logo.png'
 import './Header.css'
 
 export function Header() {
