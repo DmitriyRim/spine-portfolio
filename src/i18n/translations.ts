@@ -69,6 +69,22 @@ export interface Translation {
     skills: {
       eyebrow: string
       title: string
+      categories: {
+        id: string
+        title: string
+        items: string[]
+        note?: string
+      }[]
+    }
+    competencies: {
+      eyebrow: string
+      title: string
+      items: string[]
+      languagesTitle: string
+      languages: {
+        name: string
+        level: string
+      }[]
     }
     tools: {
       eyebrow: string
@@ -191,9 +207,84 @@ export const translations: Record<Language, Translation> = {
         action: 'Обсудить проект',
       },
       skills: {
-        eyebrow: 'Что я делаю',
-        title: 'Навыки',
+        eyebrow: 'Техническая экспертиза',
+        title: 'Технические навыки',
+
+        categories: [
+          {
+            id: 'animation',
+            title: 'Анимация',
+            items: [
+              'Spine',
+              '2D Animation',
+              'GUI Animation',
+              'Character Animation',
+              'VFX',
+            ],
+          },
+          {
+            id: 'graphics',
+            title: 'Графика и Motion Design',
+            items: [
+              'Adobe Photoshop',
+              'Adobe After Effects',
+            ],
+          },
+          {
+            id: 'engines',
+            title: 'Игровые движки',
+            items: ['Cocos'],
+            note: 'Технические особенности и ограничения движка.',
+          },
+          {
+            id: 'production',
+            title: 'Управление производством',
+            items: [
+              'Jira',
+              'Pipeline Development',
+              'Task Management',
+              'Production Planning',
+              'Quality Control',
+            ],
+          },
+          {
+            id: 'ai',
+            title: 'AI-инструменты',
+            items: [
+              'ChatGPT',
+              'OpenAI Codex',
+              'Google Gemini',
+              'Nano Banana',
+              'И другие',
+            ],
+          },
+        ],
       },
+      competencies: {
+        eyebrow: 'Управление и коммуникация',
+        title: 'Управленческие компетенции',
+
+        items: [
+          'Руководство командой',
+          'Управление рабочей нагрузкой',
+          'Наставничество',
+          'Управление производством',
+          'Разработка производственных пайплайнов',
+          'Межфункциональная коммуникация',
+          'Техническая координация',
+          'Контроль качества',
+        ],
+
+        languagesTitle: 'Языки',
+
+        languages: [
+          {
+            name: 'Русский',
+            level: 'Родной',
+          },
+        ],
+      },
+
       tools: {
         eyebrow: 'Софт',
         title: 'Инструменты',
@@ -360,8 +451,80 @@ export const translations: Record<Language, Translation> = {
         action: 'Discuss a project',
       },
       skills: {
-        eyebrow: 'What I do',
-        title: 'Skills',
+        eyebrow: 'Technical Expertise',
+        title: 'Technical Skills',
+
+        categories: [
+          {
+            id: 'animation',
+            title: 'Animation',
+            items: [
+              'Spine',
+              '2D Animation',
+              'GUI Animation',
+              'Character Animation',
+              'VFX',
+            ],
+          },
+          {
+            id: 'graphics',
+            title: 'Graphics & Motion Design',
+            items: [
+              'Adobe Photoshop',
+              'Adobe After Effects',
+            ],
+          },
+          {
+            id: 'engines',
+            title: 'Game Engines',
+            items: ['Cocos'],
+            note: 'Understanding of engine-specific features and technical limitations.',
+          },
+          {
+            id: 'production',
+            title: 'Production Management',
+            items: [
+              'Jira',
+              'Pipeline Development',
+              'Task Management',
+              'Production Planning',
+              'Quality Control',
+            ],
+          },
+          {
+            id: 'ai',
+            title: 'AI Tools',
+            items: [
+              'ChatGPT',
+              'OpenAI Codex',
+              'Google Gemini',
+              'Nano Banana',
+              'And others',
+            ],
+          },
+        ],
+      },
+      competencies: {
+        eyebrow: 'Leadership & Collaboration',
+        title: 'Management Competencies',
+
+        items: [
+          'Team Leadership',
+          'Workload Management',
+          'Mentoring',
+          'Production Management',
+          'Pipeline Development',
+          'Cross-functional Communication',
+          'Technical Coordination',
+          'Quality Assurance',
+        ],
+        languagesTitle: 'Languages',
+        languages: [
+          {
+            name: 'Russian',
+            level: 'Native',
+          },
+        ],
       },
       tools: {
         eyebrow: 'Software',

@@ -45,35 +45,88 @@ export default function AboutPage() {
       </Hero>
 
       <section className="section about-grid about-grid--skills">
-        <Panel eyebrow={t.about.skills.eyebrow} title={t.about.skills.title}>
-          <div className="skill-list">
-            {skillItems.map((skill, index) => (
-              <span className="skill" key={skill.en}>
-                <span className="skill-mark" aria-hidden="true">
-                  {skillMarks[index % skillMarks.length]}
-                </span>
-                {skill[language]}
-              </span>
+        <Panel
+          eyebrow={t.about.skills.eyebrow}
+          title={t.about.skills.title}
+          className="technical-skills-panel"
+        >
+          <div className="technical-skills">
+
+            {t.about.skills.categories.map((category, index) => (
+              <div
+                className="skill-category"
+                key={category.id}
+              >
+                <div className="skill-category-heading">
+                  <span className="category-number">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+
+                  <h3>{category.title}</h3>
+                </div>
+
+                <div className="skill-list">
+                  {category.items.map((item) => (
+                    <span className="skill" key={item}>
+                      <span className="skill-mark" aria-hidden="true">
+                        ✦
+                      </span>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                {category.note && (
+                  <p className="skill-category-note">
+                    {category.note}
+                  </p>
+                )}
+              </div>
             ))}
+
           </div>
         </Panel>
-
-        <Panel eyebrow={t.about.tools.eyebrow} title={t.about.tools.title}>
-          <div className="tools-grid">
-            {toolItems.map((tool) => (
-              <div className="tool-card" key={tool}>
-                <span className="tool-card-icon">
-                  {toolArt[tool] ? (
-                    <img src={toolArt[tool]} alt="" />
-                  ) : (
-                    <span className="tool-fallback tool-fallback--ae">Ae</span>
-                  )}
+        <Panel
+          eyebrow={t.about.competencies.eyebrow}
+          title={t.about.competencies.title}
+          className="competencies-panel"
+        >
+          <div className="competency-list">
+            {t.about.competencies.items.map((item, index) => (
+              <div className="competency-item" key={item}>
+                <span className="competency-mark" aria-hidden="true">
+                  <span>{String(index + 1).padStart(2, '0')}</span>
                 </span>
-                <span>{tool}</span>
+
+                <span>{item}</span>
               </div>
             ))}
           </div>
+
+          <div className="languages-block">
+            <div className="languages-heading">
+              <span className="language-leaf" aria-hidden="true">
+                ✦
+              </span>
+              <h3>{t.about.competencies.languagesTitle}</h3>
+            </div>
+
+            <div className="languages-list">
+              {t.about.competencies.languages.map((language) => (
+                <div className="language-item" key={language.name}>
+                  <span className="language-name">
+                    {language.name}
+                  </span>
+
+                  <span className="language-level">
+                    {language.level}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </Panel>
+
       </section>
       <section className="section about-grid about-grid--details">
         <Panel
