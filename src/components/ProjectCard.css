@@ -1,0 +1,108 @@
+.project-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(225, 227, 202, 0.09);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(37, 51, 45, 0.88), rgba(27, 39, 36, 0.92));
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(197, 216, 154, 0.24);
+  box-shadow: var(--shadow-main);
+}
+
+.project-art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #1b2b26;
+  background-size: cover;
+  background-position: center;
+}
+
+.project-art::before {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(0deg, rgba(10, 21, 19, 0.42), transparent);
+  content: '';
+  transition: opacity 0.25s ease;
+}
+
+.project-art::after {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid rgba(240, 223, 194, 0.16);
+  border-radius: 50%;
+  background: rgba(12, 24, 21, 0.55);
+  color: var(--color-cream);
+  content: '↗';
+  font-size: 14px;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.project-card:hover .project-art::after {
+  transform: translate(2px, -2px);
+  background: rgba(197, 216, 154, 0.9);
+  color: #17221c;
+}
+
+.art-label {
+  position: absolute;
+  z-index: 1;
+  bottom: 12px;
+  left: 14px;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  text-shadow: 0 2px 12px #17221d;
+}
+
+.project-info {
+  padding: 11px 13px 13px;
+}
+
+.project-info h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 5px;
+  color: var(--color-cream);
+  font-size: 14px;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.pill {
+  padding: 3px 7px;
+  border-radius: 99px;
+  background: rgba(197, 216, 154, 0.1);
+  color: var(--color-leaf);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .project-art {
+    aspect-ratio: 16 / 9;
+  }
+}

@@ -1,0 +1,101 @@
+.showroom {
+  position: relative;
+  padding: 18px 20px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(225, 227, 202, 0.08);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(133, 162, 88, 0.11), transparent 45%),
+    linear-gradient(145deg, rgba(38, 51, 45, 0.8), rgba(25, 37, 34, 0.9));
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid rgba(226, 229, 207, 0.08);
+  border-radius: 999px;
+  background: rgba(8, 18, 17, 0.22);
+}
+
+.filter {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.filter.active,
+.filter:hover {
+  background: var(--color-leaf);
+  color: #17221c;
+}
+
+.filter:hover {
+  transform: translateY(-1px);
+}
+
+.motion-strip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 108px;
+}
+
+.motion-frame {
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(221, 225, 203, 0.07);
+  border-radius: 12px;
+  background-color: #202c29;
+  box-shadow: inset 0 0 24px rgba(6, 12, 11, 0.22);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    filter 0.2s ease;
+}
+
+.motion-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  mix-blend-mode: screen;
+}
+
+.motion-frame:hover {
+  transform: translateY(-4px);
+  border-color: rgba(197, 216, 154, 0.34);
+  filter: brightness(1.12);
+}
+
+.showroom-caption {
+  margin: 11px 2px 0;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+@media (max-width: 850px) {
+  .motion-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .showroom {
+    padding: 12px 12px 10px;
+  }
+
+  .motion-strip {
+    gap: 6px;
+  }
+}

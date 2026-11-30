@@ -1,0 +1,77 @@
+.cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 112px;
+  margin: 45px 7px 15px;
+  padding: 22px 28px 22px 96px;
+  overflow: hidden;
+  border: 1px solid rgba(225, 227, 202, 0.1);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 4% 50%, rgba(125, 157, 83, 0.2), transparent 26%),
+    linear-gradient(110deg, #253a30, #1a2926 68%, #22372d);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.16);
+}
+
+.cta::after {
+  position: absolute;
+  right: -25px;
+  bottom: -60px;
+  width: 180px;
+  height: 150px;
+  background: radial-gradient(ellipse, rgba(130, 165, 84, 0.15), transparent 70%);
+  content: '';
+  pointer-events: none;
+}
+
+.cta-leaf {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  transform: translateY(-50%);
+}
+
+.cta-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.cta h3 {
+  margin: 0 0 4px;
+  color: var(--color-cream);
+  font-family: var(--font-heading);
+  font-size: clamp(19px, 2.2vw, 25px);
+  font-weight: 600;
+}
+
+.cta .subtle {
+  margin: 0;
+}
+
+.cta .btn {
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+    margin: 30px 3px 8px;
+    padding: 22px 18px 22px 75px;
+  }
+
+  .cta-leaf {
+    left: 10px;
+    width: 50px;
+    height: 50px;
+  }
+}

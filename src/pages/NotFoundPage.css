@@ -1,0 +1,27 @@
+.not-found-header {
+  padding: 18px 34px 0;
+}
+
+.not-found {
+  margin: 20px 16px 40px;
+  padding: clamp(28px, 5vw, 52px);
+}
+
+.not-found h1 {
+  margin: 12px 0;
+  font-size: clamp(32px, 5vw, 52px);
+}
+
+.not-found .btn {
+  margin-top: 22px;
+}
+
+@media (max-width: 560px) {
+  .not-found-header {
+    padding: 14px 14px 0;
+  }
+
+  .not-found {
+    margin: 18px 7px 28px;
+  }
+}

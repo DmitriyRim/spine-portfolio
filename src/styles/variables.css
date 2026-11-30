@@ -1,0 +1,26 @@
+:root {
+  color-scheme: dark;
+  --color-bg: #0e1717;
+  --color-panel: #172523;
+  --color-panel-light: #202d2a;
+
+  --color-cream: #f0dfc2;
+  --color-text: #e7e4d7;
+  --color-muted: #aeb8ad;
+
+  --color-leaf: #c5d89a;
+  --color-leaf-dark: #91aa70;
+  --color-green-deep: #14221f;
+
+  --color-border: rgba(232, 226, 199, 0.15);
+  --shadow-main: 0 18px 55px rgba(0, 0, 0, 0.3);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+
+  --container-width: 1440px;
+
+  --font-main: 'DM Sans', sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+}
