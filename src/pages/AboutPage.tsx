@@ -75,35 +75,102 @@ export default function AboutPage() {
           </div>
         </Panel>
       </section>
-
       <section className="section about-grid about-grid--details">
         <Panel
           eyebrow={t.about.experience.eyebrow}
           title={t.about.experience.title}
           className="experience-panel"
         >
-          <div className="timeline">
-            {experience.map((item) => (
-              <div className="timeline-item" key={item.id}>
-                <div className="timeline-topline">
-                  <h3>{item.title[language]}</h3>
-                  <span>{item.period[language]}</span>
-                </div>
-                <p className="timeline-description">
-                  {item.description[language]}
-                </p>
+          <article className="experience-company">
+
+            <header className="experience-company-header">
+              <div>
+                <h3>{t.about.experience.company}</h3>
+                <span className="company-period">
+                  {t.about.experience.companyPeriod}
+                </span>
               </div>
-            ))}
-          </div>
+
+              <span className="company-mark" aria-hidden="true">
+                ✦
+              </span>
+            </header>
+
+            <p className="company-note">
+              {t.about.experience.companyNote}
+            </p>
+
+            <div className="timeline">
+              {t.about.experience.positions.map((position) => (
+                <article className="timeline-item" key={position.id}>
+
+                  <div className="timeline-topline">
+                    <h4>{position.title}</h4>
+                    <span>{position.period}</span>
+                  </div>
+
+                  <ul className="timeline-description">
+                    {position.responsibilities.map((item, index) => (
+                      <li key={`${position.id}-${index}`}>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {position.workload && (
+                    <div className="workload-note">
+                      <span className="workload-icon">✦</span>
+                      <span>
+                        <b>
+                          {language === 'ru'
+                            ? 'Проектная нагрузка:'
+                            : 'Project workload:'}
+                        </b>{' '}
+                        {position.workload}
+                      </span>
+                    </div>
+                  )}
+
+                </article>
+              ))}
+            </div>
+
+            <div className="experience-results">
+              <h4>{t.about.experience.resultsTitle}</h4>
+
+              <ul>
+                {t.about.experience.results.map((result, index) => (
+                  <li key={index}>{result}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="experience-projects">
+              <h4>{t.about.experience.projectsTitle}</h4>
+
+              <div className="project-tags">
+                {t.about.experience.projects.map((project) => (
+                  <span className="project-tag" key={project}>
+                    {project}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+          </article>
         </Panel>
 
-        <Panel eyebrow={t.about.process.eyebrow} title={t.about.process.title}>
+        <Panel
+          eyebrow={t.about.process.eyebrow}
+          title={t.about.process.title}
+        >
           <div className="process">
             {processSteps.map((step) => (
               <div className="process-step" key={step.id}>
                 <span className="step-icon" aria-hidden="true">
                   {step.icon}
                 </span>
+
                 <span className="process-copy">
                   <b>
                     {step.number} · {step.title[language]}

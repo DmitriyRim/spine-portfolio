@@ -77,7 +77,24 @@ export interface Translation {
     experience: {
       eyebrow: string
       title: string
-      note: string
+
+      company: string
+      companyPeriod: string
+      companyNote: string
+
+      positions: {
+        id: string
+        title: string
+        period: string
+        responsibilities: string[]
+        workload?: string
+      }[]
+
+      resultsTitle: string
+      results: string[]
+
+      projectsTitle: string
+      projects: string[]
     }
     process: {
       eyebrow: string
@@ -128,9 +145,9 @@ export const translations: Record<Language, Translation> = {
     },
     home: {
       hero: {
-        eyebrow: '2D-анимация персонажей · Разработка игр',
-        titleLine1: 'Spine 2D',
-        titleLine2: 'Animator',
+        eyebrow: 'SENIOR 2D SPINE ANIMATOR / ANIMATION TEAM LEAD',
+        titleLine1: 'Ведьма',
+        titleLine2: 'вредная',
         description:
           'Оживляю персонажей и игровые миры через выразительную, плавную и технически аккуратную анимацию.',
         primaryAction: 'Смотреть работы',
@@ -167,10 +184,10 @@ export const translations: Record<Language, Translation> = {
     about: {
       hero: {
         eyebrow: 'Немного обо мне',
-        title: 'Обо мне',
-        subtitle: 'Spine 2D Animator',
+        title: 'Ведьма вредная',
+        subtitle: 'SENIOR 2D SPINE ANIMATOR / ANIMATION TEAM LEAD',
         description:
-          'Я 2D-аниматор, которому нравится придавать персонажам характер через движение. Специализируюсь на Spine-анимации для игр и интерактивных проектов — от выразительных циклов до боевых механик и эффектов.',
+          'Senior 2D Spine Animator с коммерческим опытом с 2022 года. Опыт управления командой GUI-аниматоров, организации производственных процессов и разработки анимационных пайплайнов. Руководство командой из 5 специалистов, координация производства на 3 проектах одновременно. Практический опыт создания анимаций, технической подготовки и контроля качества игровых ассетов. Прямое взаимодействие с программистами и смежными отделами.',
         action: 'Обсудить проект',
       },
       skills: {
@@ -184,7 +201,69 @@ export const translations: Record<Language, Translation> = {
       experience: {
         eyebrow: 'Карьерный путь',
         title: 'Опыт',
-        note: 'Замените названия, даты и обязанности на подтверждённый опыт. Если коммерческого опыта нет — используйте блок «Selected collaborations» или «Personal projects».',
+
+        company: 'Green Pixel Studio / Moon Active',
+        companyPeriod: '2022 — настоящее время',
+        companyNote:
+          'Разработка в составе Green Pixel Studio, последующий переход команды под руководство Moon Active.',
+
+        positions: [
+          {
+            id: 'gui-team-lead',
+            title: 'GUI Animation Team Lead',
+            period: 'Декабрь 2025 — настоящее время',
+
+            responsibilities: [
+              'Руководство командой из 5 аниматоров.',
+              'Распределение задач и управление рабочей нагрузкой.',
+              'Планирование производства и оценка сроков выполнения.',
+              'Разработка и оптимизация производственных пайплайнов.',
+              'Контроль качества анимации, проведение ревью.',
+              'Наставничество и развитие сотрудников.',
+              'Управление рабочими областями и производственными процессами.',
+              'Координация работы со смежными отделами.',
+              'Участие в проектных митингах и развитии проектов.',
+              'Прямое взаимодействие с программистами.',
+              'Согласование технической реализации анимаций.',
+              'Отслеживание и выявление багов до передачи проекта.',
+            ],
+
+            workload: 'До 3 параллельных проектов',
+          },
+
+          {
+            id: 'spine-animator',
+            title: '2D Spine Animator',
+            period: '2022 — декабрь 2025',
+
+            responsibilities: [
+              'Анимация персонажей и игровых объектов.',
+              'Создание VFX-анимаций.',
+              'Разработка нарративных анимаций.',
+              'Анимация игровых механик.',
+              'Оптимизация Spine-анимаций.',
+              'Техническая подготовка анимационных ассетов.',
+              'Работа с техническими особенностями и ограничениями игрового движка Cocos.',
+            ],
+          },
+        ],
+
+        resultsTitle: 'Ключевые результаты',
+
+        results: [
+          'Сокращение количества итераций при проверке и согласовании анимаций.',
+          'Увеличение производственной нагрузки команды.',
+          'Выполнение производственных дедлайнов с опережением графика.',
+          'Повышение точности прогнозирования сроков производства.',
+          'Оптимизация организации производственных процессов.',
+        ],
+
+        projectsTitle: 'Проекты',
+
+        projects: [
+          'Merge Hotel Empire',
+          'Merge Adventure',
+        ],
       },
       process: {
         eyebrow: 'Как я работаю',
@@ -235,9 +314,9 @@ export const translations: Record<Language, Translation> = {
     },
     home: {
       hero: {
-        eyebrow: '2D character animation · Game development',
-        titleLine1: 'Spine 2D',
-        titleLine2: 'Animator',
+        eyebrow: 'SENIOR 2D SPINE ANIMATOR / ANIMATION TEAM LEAD',
+        titleLine1: 'The witch',
+        titleLine2: 'is spiteful',
         description:
           'I bring characters and game worlds to life through expressive, smooth, and technically precise animation.',
         primaryAction: 'View work',
@@ -274,10 +353,10 @@ export const translations: Record<Language, Translation> = {
     about: {
       hero: {
         eyebrow: 'A little about me',
-        title: 'About Me',
-        subtitle: 'Spine 2D Animator',
+        title: 'The witch is spiteful.',
+        subtitle: 'SENIOR 2D SPINE ANIMATOR / ANIMATION TEAM LEAD',
         description:
-          'I am a 2D animator who loves giving characters personality through movement. I specialize in Spine animation for games and interactive projects — from expressive loops to combat mechanics and effects.',
+          'Senior 2D Spine Animator with commercial experience since 2022. Experience in managing a team of GUI animators, organizing production processes, and developing animation pipelines. Leadership of a team of 5 specialists, coordination of production for 3 projects simultaneously. Practical experience in creating animations, technical preparation, and quality control of game assets. Direct interaction with programmers and related departments.',
         action: 'Discuss a project',
       },
       skills: {
@@ -291,7 +370,69 @@ export const translations: Record<Language, Translation> = {
       experience: {
         eyebrow: 'Career path',
         title: 'Experience',
-        note: 'Replace the titles, dates, and responsibilities with verified experience. If you do not have commercial experience yet, use a “Selected collaborations” or “Personal projects” block.',
+
+        company: 'Green Pixel Studio / Moon Active',
+        companyPeriod: '2022 — Present',
+        companyNote:
+          'Worked as part of Green Pixel Studio, with the team later transitioning under Moon Active leadership.',
+
+        positions: [
+          {
+            id: 'gui-team-lead',
+            title: 'GUI Animation Team Lead',
+            period: 'December 2025 — Present',
+
+            responsibilities: [
+              'Leading a team of 5 animators.',
+              'Task allocation and workload management.',
+              'Production planning and delivery estimation.',
+              'Development and optimization of production pipelines.',
+              'Animation quality control and reviews.',
+              'Mentoring and employee development.',
+              'Managing workspaces and production workflows.',
+              'Coordination with related departments.',
+              'Participation in project meetings and project development.',
+              'Direct collaboration with programmers.',
+              'Alignment of technical animation implementation.',
+              'Tracking and identifying bugs before project handoff.',
+            ],
+
+            workload: 'Up to 3 concurrent projects',
+          },
+
+          {
+            id: 'spine-animator',
+            title: '2D Spine Animator',
+            period: '2022 — December 2025',
+
+            responsibilities: [
+              'Character and game object animation.',
+              'Creation of VFX animations.',
+              'Development of narrative animations.',
+              'Animation of gameplay mechanics.',
+              'Optimization of Spine animations.',
+              'Technical preparation of animation assets.',
+              'Working with technical features and limitations of the Cocos game engine.',
+            ],
+          },
+        ],
+
+        resultsTitle: 'Key Achievements',
+
+        results: [
+          'Reduced the number of animation review and approval iterations.',
+          'Increased the team’s production capacity.',
+          'Completed production tasks ahead of schedule.',
+          'Improved production timeline estimation accuracy.',
+          'Optimized production workflows.',
+        ],
+
+        projectsTitle: 'Projects',
+
+        projects: [
+          'Merge Hotel Empire',
+          'Merge Adventure',
+        ],
       },
       process: {
         eyebrow: 'How I work',
