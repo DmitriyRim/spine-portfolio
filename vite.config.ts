@@ -5,5 +5,5 @@ import react from '@vitejs/plugin-react'
 // Locally (npm run dev) it remains '/' by default.
 export default defineConfig({
   plugins: [react()],
-  base: process.env.VITE_BASE_PATH || '/',
+  base: process.env.VITE_BASE_PATH || '/spine-portfolio/',
 })
