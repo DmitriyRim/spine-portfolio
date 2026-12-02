@@ -2,29 +2,13 @@ import { Hero } from '../components/Hero'
 import { Panel } from '../components/Panel'
 import {
   contacts,
-  experience,
   processSteps,
   site,
-  skillItems,
-  toolItems,
 } from '../data/portfolio'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useLanguage } from '../i18n/useLanguage'
-import toolSpine from '../assets/generated/tool-spine.png'
-import toolUnity from '../assets/generated/tool-unity.png'
-import toolPhotoshop from '../assets/generated/tool-photoshop.png'
-import toolAseprite from '../assets/generated/tool-aseprite.png'
 import leafMark from '../assets/generated/leaf-mark.png'
 import './AboutPage.css'
-
-const toolArt: Record<string, string> = {
-  Spine: toolSpine,
-  Unity: toolUnity,
-  Photoshop: toolPhotoshop,
-  Aseprite: toolAseprite,
-}
-
-const skillMarks = ['◉', '⌘', '▦', '✧', '➜', '⚔', '✦', '↗']
 
 export default function AboutPage() {
   const { language, t } = useLanguage()

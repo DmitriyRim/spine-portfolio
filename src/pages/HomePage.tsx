@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom'
 import { CtaSection } from '../components/CtaSection'
 import { Hero } from '../components/Hero'
-import { ProjectGrid } from '../components/ProjectGrid'
-import { SectionHead } from '../components/SectionHead'
-import { Showroom } from '../components/Showroom'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useLanguage } from '../i18n/useLanguage'
+import Showreels from '../components/showreels/Showreels'
+import SoloAnimations from '../components/solo-animations/SoloAnimations'
 
 export default function HomePage() {
   const { t } = useLanguage()
@@ -24,7 +23,7 @@ export default function HomePage() {
         }
         description={t.home.hero.description}
       >
-        <a className="btn" href="#works">
+        <a className="btn" href="#showreels">
           {t.home.hero.primaryAction}{' '}
           <span aria-hidden="true">↗</span>
         </a>
@@ -33,16 +32,11 @@ export default function HomePage() {
         </Link>
       </Hero>
 
-      <section className="section" id="works">
-        <SectionHead
-          eyebrow={t.home.projects.eyebrow}
-          title={t.home.projects.title}
-          aside={<span className="subtle">{t.home.projects.note}</span>}
-        />
-        <ProjectGrid />
-      </section>
-
-      <Showroom />
+      <Showreels />
+      <div className="showcase-divider" aria-hidden="true">
+        <span />
+      </div>
+      <SoloAnimations />
       <CtaSection />
     </>
   )

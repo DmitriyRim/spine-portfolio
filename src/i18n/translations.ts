@@ -52,6 +52,65 @@ export interface Translation {
       artAlt: string
       caption: string
     }
+    selectedWorks: {
+      eyebrow: string
+      title: string
+      description: string
+      viewAll: string
+      videoUnsupported: string
+    }
+    animationShowroom: {
+      eyebrow: string
+      title: string
+      description: string
+      filtersLabel: string
+      filters: {
+        all: string
+        worlds: string
+        objects: string
+        rewards: string
+        showreel: string
+      }
+      playLabel: string
+      videoUnsupported: string
+    }
+    soloAnimations: {
+      eyebrow: string
+      title: string
+      description: string
+      countLabel: string
+      filtersLabel: string
+      filters: {
+        all: string
+        environment: string
+        objects: string
+        events: string
+        character: string
+        ui: string
+      }
+      openLabel: string
+      playLabel: string
+      closeLabel: string
+      previousLabel: string
+      nextLabel: string
+      videoUnsupported: string
+    }
+    showreels: {
+      eyebrow: string
+      title: string
+      description: string
+      featuredEyebrow: string
+      play: string
+      close: string
+      previous: string
+      next: string
+      categories: {
+        environment: string
+        objects: string
+        gameplay: string
+        ui: string
+      }
+    }
     cta: {
       title: string
       description: string
@@ -190,6 +249,67 @@ export const translations: Record<Language, Translation> = {
         artAlt: 'Оригинальная концепт-полоска персонажа лиса в разных позах',
         caption:
           'Ключевые позы и фазы движения персонажа.',
+      },
+      selectedWorks: {
+        eyebrow: 'МОЁ ПОРТФОЛИО',
+        title: 'Избранные работы',
+        description: 'Подборка моих любимых проектов',
+        viewAll: 'Все проекты',
+        videoUnsupported: 'Ваш браузер не поддерживает видео.',
+      },
+      animationShowroom: {
+        eyebrow: 'ГАЛЕРЕЯ ДВИЖЕНИЯ',
+        title: 'Витрина анимации',
+        description: 'Посмотрите мои анимационные работы в действии',
+        filtersLabel: 'Категории анимации',
+        filters: {
+          all: 'Все',
+          worlds: 'Миры',
+          objects: 'Объекты',
+          rewards: 'Награды',
+          showreel: 'Шоурил',
+        },
+        playLabel: 'Воспроизвести',
+        videoUnsupported: 'Ваш браузер не поддерживает видео.',
+      },
+      soloAnimations: {
+        eyebrow: 'SPINE 2D · ИЗБРАННАЯ АНИМАЦИЯ',
+        title: 'Соло-анимации',
+        description:
+          'Подборка готовых к интеграции 2D-анимаций, движения окружения и интерактивных деталей.',
+        countLabel: 'АНИМАЦИЙ',
+        filtersLabel: 'Фильтр анимаций по категории',
+        filters: {
+          all: 'Все',
+          environment: 'Окружение',
+          objects: 'Объекты',
+          events: 'События',
+          character: 'Персонаж',
+          ui: 'Интерфейс',
+        },
+        openLabel: 'Открыть анимацию',
+        playLabel: 'Воспроизвести анимацию',
+        closeLabel: 'Закрыть анимацию',
+        previousLabel: 'Предыдущая анимация',
+        nextLabel: 'Следующая анимация',
+        videoUnsupported: 'Ваш браузер не поддерживает воспроизведение видео.',
+      },
+      showreels: {
+        eyebrow: 'ШОУРИЛЫ',
+        title: 'Шоурилы и анимации',
+        description:
+          'Подборка анимационных клипов, игровых сцен и творческих проектов.',
+        featuredEyebrow: 'ИЗБРАННЫЙ ШОУРИЛ',
+        play: 'Воспроизвести',
+        close: 'Закрыть видео',
+        previous: 'Предыдущее видео',
+        next: 'Следующее видео',
+        categories: {
+          environment: 'Окружение',
+          objects: 'Объекты',
+          gameplay: 'Игровые события',
+          ui: 'UI и эффекты',
+        },
       },
       cta: {
         title: 'Создадим что-то живое?',
@@ -434,6 +554,67 @@ export const translations: Record<Language, Translation> = {
         artAlt: 'Original concept strip of a fox character in different poses',
         caption:
           'Key poses and movement phases from the character animation.',
+      },
+      selectedWorks: {
+        eyebrow: 'MY PORTFOLIO',
+        title: 'Selected Works',
+        description: 'A selection of my favorite projects',
+        viewAll: 'View all projects',
+        videoUnsupported: 'Your browser does not support video.',
+      },
+      animationShowroom: {
+        eyebrow: 'MOTION GALLERY',
+        title: 'Animation Showroom',
+        description: 'Explore my animation work in action',
+        filtersLabel: 'Animation categories',
+        filters: {
+          all: 'All',
+          worlds: 'Worlds',
+          objects: 'Objects',
+          rewards: 'Rewards',
+          showreel: 'Showreel',
+        },
+        playLabel: 'Play',
+        videoUnsupported: 'Your browser does not support video.',
+      },
+      soloAnimations: {
+        eyebrow: 'SPINE 2D · SELECTED MOTION',
+        title: 'Solo Animations',
+        description:
+          'A curated collection of game-ready 2D animation, environmental motion and interactive details.',
+        countLabel: 'ANIMATIONS',
+        filtersLabel: 'Filter animations by category',
+        filters: {
+          all: 'All',
+          environment: 'Environment',
+          objects: 'Objects',
+          events: 'Events',
+          character: 'Character',
+          ui: 'User interface',
+        },
+        openLabel: 'Open animation',
+        playLabel: 'Play animation',
+        closeLabel: 'Close animation',
+        previousLabel: 'Previous animation',
+        nextLabel: 'Next animation',
+        videoUnsupported: 'Your browser does not support video playback.',
+      },
+      showreels: {
+        eyebrow: 'SHOWREELS',
+        title: 'Showreels',
+        description:
+          'Selected animation clips, game scenes, and creative projects.',
+        featuredEyebrow: 'FEATURED REEL',
+        play: 'Play video',
+        close: 'Close video',
+        previous: 'Previous video',
+        next: 'Next video',
+        categories: {
+          environment: 'Environment',
+          objects: 'Objects',
+          gameplay: 'Game events',
+          ui: 'UI & special',
+        },
       },
       cta: {
         title: 'Shall we create something alive?',

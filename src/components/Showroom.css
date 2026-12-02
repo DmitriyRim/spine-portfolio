@@ -9,40 +9,6 @@
     linear-gradient(145deg, rgba(38, 51, 45, 0.8), rgba(25, 37, 34, 0.9));
 }
 
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  padding: 4px;
-  border: 1px solid rgba(226, 229, 207, 0.08);
-  border-radius: 999px;
-  background: rgba(8, 18, 17, 0.22);
-}
-
-.filter {
-  padding: 7px 12px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-muted);
-  font-size: 11px;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.filter.active,
-.filter:hover {
-  background: var(--color-leaf);
-  color: #17221c;
-}
-
-.filter:hover {
-  transform: translateY(-1px);
-}
-
 .motion-strip {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
