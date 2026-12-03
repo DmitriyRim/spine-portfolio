@@ -6,7 +6,8 @@ export type MediaCategory =
   | "gameplay"
   | "events"
   | "character"
-  | "ui";
+  | "ui"
+  | "icons";
 
 export interface MediaItem {
   id: string;

@@ -4,13 +4,16 @@ const BASE = import.meta.env.BASE_URL;
 
 export const showreels: MediaItem[] = [
   {
-    id: "environment-01",
-    title: { ru: "Эвент", en: "Event" },
-    description: {
-      ru: "Атмосферные локации, фоновые циклы и повествование через окружение.",
-      en: "Atmospheric locations, ambient loops, and environmental storytelling.",
+    id: "events-01",
+    title: {
+      ru: "Анимация игровых событий",
+      en: "Game Event Animations"
     },
-    category: "environment",
+    description: {
+      ru: "Комплексная анимация игровых событий, персонажей, интерактивных элементов и наградных механик. Сложные риги, органические деформации и визуальные эффекты.",
+      en: "Complex game event animations featuring characters, interactive elements, and reward mechanics. Advanced rigging, organic deformations, and visual effects."
+    },
+    category: "events",
     previewVideo: `${BASE}videos/showreel/showreel_final.mp4`,
     video: `${BASE}videos/showreel/showreel_final.mp4`,
     duration: "00:18",
@@ -19,27 +22,30 @@ export const showreels: MediaItem[] = [
   {
     id: "gameplay-01",
     title: {
-      ru: "Иконки",
-      en: "Icons",
+      ru: "Анимация токенов и иконок",
+      en: "Tokens & Icons Animation"
     },
     description: {
-      ru: "Игровая обратная связь, награды, реакции и анимация событий.",
-      en: "Gameplay feedback, rewards, reactions, and event animation.",
+      ru: "Анимация игровых токенов, бонусов и мета-иконок. Псевдо-3D вращение, объёмные деформации, циклические анимации и сложные Action-анимации.",
+      en: "Animation of game tokens, boosters, and meta-game icons. Pseudo-3D rotation, volumetric deformations, seamless loops, and complex action animations."
     },
-    category: "gameplay",
+    category: "icons",
     previewVideo: `${BASE}videos/showreel/showreel_icon.mp4`,
     video: `${BASE}videos/showreel/showreel_icon.mp4`,
     duration: "00:16",
     year: 2026,
   },
   {
-    id: "ui-01",
-    title: { ru: "UI и специальные анимации", en: "UI & Special Animations" },
-    description: {
-      ru: "Анимация интерфейса, переходы, подсветки и специальные эффекты.",
-      en: "Interface motion, transitions, highlights, and special effects.",
+    id: "сore-01",
+    title: {
+      ru: "Анимация игровых механик",
+      en: "Core Gameplay Animation"
     },
-    category: "ui",
+    description: {
+      ru: "Анимация объектов игрового поля, трансформаций и специальных игровых механик. Разрушение, активация, взаимодействие объектов и визуальные эффекты в Spine.",
+      en: "Animation of game board items, transformations, and special gameplay mechanics. Destruction, activation, object interactions, and visual effects created in Spine."
+    },
+    category: "gameplay",
     previewVideo: `${BASE}videos/showreel/showreel_core_preview_v2.mp4`,
     video: `${BASE}videos/showreel/showreel_core_preview_v2.mp4`,
     duration: "00:14",
