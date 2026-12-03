@@ -183,12 +183,12 @@ export interface Translation {
 export const translations: Record<Language, Translation> = {
   ru: {
     meta: {
-      home: 'Имя Фамилия — Spine 2D Animator',
-      about: 'Обо мне — Имя Фамилия',
-      notFound: 'Страница не найдена — Имя Фамилия',
+      home: 'Наталия Крайнова — Spine 2D Animator',
+      about: 'Обо мне — Наталия Крайнова',
+      notFound: 'Страница не найдена — Наталия Крайнова',
     },
     brand: {
-      name: 'Имя Фамилия',
+      name: 'Наталия Крайнова',
       role: 'Spine 2D Animator',
     },
     nav: {
@@ -207,8 +207,8 @@ export const translations: Record<Language, Translation> = {
     home: {
       hero: {
         eyebrow: 'SENIOR 2D SPINE ANIMATOR / ANIMATION TEAM LEAD',
-        titleLine1: 'Ведьма',
-        titleLine2: 'вредная',
+        titleLine1: 'Наталия',
+        titleLine2: 'Крайнова',
         description:
           'Оживляю персонажей и игровые миры через выразительную, плавную и технически аккуратную анимацию.',
         primaryAction: 'Смотреть работы',
@@ -283,7 +283,7 @@ export const translations: Record<Language, Translation> = {
     about: {
       hero: {
         eyebrow: 'Немного обо мне',
-        title: 'Ведьма вредная',
+        title: 'Наталия Крайнова',
         subtitle: 'SENIOR 2D SPINE ANIMATOR / ANIMATION TEAM LEAD',
         description:
           'Senior 2D Spine Animator с коммерческим опытом с 2022 года. Опыт управления командой GUI-аниматоров, организации производственных процессов и разработки анимационных пайплайнов. Руководство командой из 5 специалистов, координация производства на 3 проектах одновременно. Практический опыт создания анимаций, технической подготовки и контроля качества игровых ассетов. Прямое взаимодействие с программистами и смежными отделами.',
@@ -486,7 +486,7 @@ export const translations: Record<Language, Translation> = {
       },
     },
     footer: {
-      copyright: '© 2026 Имя Фамилия',
+      copyright: '© 2026 Наталия Крайнова',
       tagline: 'Spine 2D Animator · Portfolio',
       back: '← Вернуться к работам',
     },
@@ -500,12 +500,12 @@ export const translations: Record<Language, Translation> = {
   },
   en: {
     meta: {
-      home: 'Your Name — Spine 2D Animator',
-      about: 'About — Your Name',
-      notFound: 'Page not found — Your Name',
+      home: 'Natalia Krainova — Spine 2D Animator',
+      about: 'About — Natalia Krainova',
+      notFound: 'Page not found — Natalia Krainova',
     },
     brand: {
-      name: 'Your Name',
+      name: 'Natalia Krainova',
       role: 'Spine 2D Animator',
     },
     nav: {
@@ -524,8 +524,8 @@ export const translations: Record<Language, Translation> = {
     home: {
       hero: {
         eyebrow: 'SENIOR 2D SPINE ANIMATOR / ANIMATION TEAM LEAD',
-        titleLine1: 'The witch',
-        titleLine2: 'is spiteful',
+        titleLine1: 'Natalia',
+        titleLine2: 'Krainova',
         description:
           'I bring characters and game worlds to life through expressive, smooth, and technically precise animation.',
         primaryAction: 'View work',
@@ -800,7 +800,7 @@ export const translations: Record<Language, Translation> = {
       },
     },
     footer: {
-      copyright: '© 2026 Your Name',
+      copyright: '© 2026 Natalia Krainova',
       tagline: 'Spine 2D Animator · Portfolio',
       back: '← Back to works',
     },
