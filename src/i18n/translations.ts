@@ -137,6 +137,26 @@ export interface Translation {
       projectsTitle: string
       projects: string[]
     }
+    recommendation: {
+      eyebrow: string
+      title: string
+      company: string
+      location: string
+      period: string
+      quote: string
+      paragraphs: string[]
+      resultsTitle: string
+      results: string[]
+      closing: string
+      highlights: {
+        value: string
+        label: string
+      }[]
+      signatureName: string
+      signatureRole: string
+      action: string
+      fileNote: string
+    }
     process: {
       eyebrow: string
       title: string
@@ -419,6 +439,41 @@ export const translations: Record<Language, Translation> = {
           'Merge Adventure',
         ],
       },
+      recommendation: {
+        eyebrow: 'Рекомендация',
+        title: 'Рекомендательное письмо',
+        company: 'GreenPixel Ltd',
+        location: 'Пафос, Кипр',
+        period: 'Июнь 2022 — декабрь 2026',
+        quote:
+          'Наталия зарекомендовала себя как высококвалифицированный, ответственный и разносторонний специалист в области игровой анимации, обладающий сильными профессиональными, управленческими и организационными навыками.',
+        paragraphs: [
+          'Наталия успешно совмещает непосредственную работу над анимацией с функциями Lead Animator, Animator Manager и Production Coordinator. В её зону ответственности входит управление командой из пяти аниматоров, распределение задач, контроль сроков и качества выполнения, проведение ревью, профессиональное развитие специалистов и обеспечение единого уровня качества визуальных материалов.',
+          'Помимо работы с командой, Наталия принимает активное участие в организации производственного процесса: координирует взаимодействие между дизайном, артом, анимацией и разработкой, систематизирует работу в Jira, контролирует подготовку проектов к публикации и обеспечивает порядок хранения производственных материалов.',
+          'Особенно хочется отметить её инициативность и способность находить эффективные решения. Наталия активно внедряет современные технологии и AI-инструменты в производственные процессы, включая Adobe Firefly, Stable Diffusion и Midjourney.',
+          'Наталию отличает вдумчивый подход к задачам. Она не ограничивается выполнением поставленных требований, а стремится глубоко разобраться в сути задачи, найти оптимальное решение и добиться качественного результата. Умеет работать в высоком темпе, сохранять внимание к деталям и эффективно организовывать работу как собственную, так и всей команды.',
+        ],
+        resultsTitle: 'Результатами её работы стали:',
+        results: [
+          'Сокращение объёма ручной работы примерно на 30%.',
+          'Сокращение количества итераций на этапе препродакшна примерно на 70%.',
+          'Существенное ускорение подготовки ассетов и VFX.',
+          'Ускорение производственного цикла примерно на 30–50%.',
+          'Повышение стабильности качества и предсказуемости сроков производства.',
+          'Оптимизация нагрузки на команду и снижение операционных рисков.',
+        ],
+        closing:
+          'С уверенностью рекомендую Наталию на позиции Lead 2D Animator / Animation Team Lead. Уверена, что её опыт, компетенции и личные качества станут значительным преимуществом для любой команды, занимающейся разработкой игр.',
+        highlights: [
+          { value: '−30%', label: 'ручной работы' },
+          { value: '−70%', label: 'итераций на препродакшне' },
+          { value: '+30–50%', label: 'скорость производства' },
+        ],
+        signatureName: 'Нестеренко Екатерина',
+        signatureRole: 'Арт-директор GreenPixel Ltd',
+        action: 'Открыть письмо',
+        fileNote: 'PDF · 343 КБ',
+      },
       process: {
         eyebrow: 'Как я работаю',
         title: 'Процесс',
@@ -697,6 +752,41 @@ export const translations: Record<Language, Translation> = {
           'Merge Hotel Empire',
           'Merge Adventure',
         ],
+      },
+      recommendation: {
+        eyebrow: 'Recommendation',
+        title: 'Recommendation Letter',
+        company: 'GreenPixel Ltd',
+        location: 'Paphos, Cyprus',
+        period: 'June 2022 — December 2026',
+        quote:
+          'Natalia has proven to be a highly qualified, responsible, and versatile specialist in game animation, with strong professional, managerial, and organizational skills.',
+        paragraphs: [
+          'Natalia successfully combines hands-on animation work with the roles of Lead Animator, Animator Manager, and Production Coordinator. Her responsibilities include managing a team of five animators, distributing tasks, monitoring deadlines and quality, conducting reviews, supporting professional development, and ensuring a consistent level of quality across visual materials.',
+          'Beyond team management, Natalia actively contributes to organizing the production process: she coordinates communication between design, art, animation, and development, structures work in Jira, oversees project preparation for release, and maintains order in production files.',
+          'Her initiative and ability to find effective solutions deserve special mention. Natalia actively introduces modern technologies and AI tools into production workflows, including Adobe Firefly, Stable Diffusion, and Midjourney.',
+          'Natalia stands out for her thoughtful approach to tasks. She does not stop at meeting the stated requirements; she strives to understand the essence of the task, find the optimal solution, and achieve a high-quality result. She can work at a fast pace, maintain attention to detail, and effectively organize both her own work and that of the entire team.',
+        ],
+        resultsTitle: 'Her work has delivered the following results:',
+        results: [
+          'Around 30% reduction in manual work.',
+          'Around 70% reduction in preproduction iterations.',
+          'Significant acceleration of asset and VFX preparation.',
+          'Around 30–50% faster production cycle.',
+          'More consistent quality and more predictable production timelines.',
+          'Better team workload balance and reduced operational risks.',
+        ],
+        closing:
+          'I confidently recommend Natalia for the position of Lead 2D Animator / Animation Team Lead. I am certain that her experience, competencies, and personal qualities will be a significant advantage for any game development team.',
+        highlights: [
+          { value: '−30%', label: 'manual work' },
+          { value: '−70%', label: 'preproduction iterations' },
+          { value: '+30–50%', label: 'production speed' },
+        ],
+        signatureName: 'Ekaterina Nesterenko',
+        signatureRole: 'Art Director, GreenPixel Ltd',
+        action: 'Open the letter',
+        fileNote: 'PDF · 343 KB',
       },
       process: {
         eyebrow: 'How I work',

@@ -14,6 +14,8 @@ export default function AboutPage() {
   const { language, t } = useLanguage()
   useDocumentTitle(t.meta.about)
 
+  const recommendationUrl = `${import.meta.env.BASE_URL}recommendation/recommendation-letter.pdf`
+
   return (
     <>
       <Hero
@@ -198,26 +200,114 @@ export default function AboutPage() {
         </Panel>
 
         <Panel
-          eyebrow={t.about.process.eyebrow}
-          title={t.about.process.title}
+          eyebrow={t.about.recommendation.eyebrow}
+          title={t.about.recommendation.title}
+          className="recommendation-panel"
         >
-          <div className="process">
-            {processSteps.map((step) => (
-              <div className="process-step" key={step.id}>
-                <span className="step-icon" aria-hidden="true">
-                  {step.icon}
+          <div className="recommendation">
+            <div className="recommendation-letterhead">
+              <div className="recommendation-letterhead-main">
+                <span className="recommendation-company">
+                  {t.about.recommendation.company}
                 </span>
-
-                <span className="process-copy">
-                  <b>
-                    {step.number} · {step.title[language]}
-                  </b>
-                  <span>{step.description[language]}</span>
+                <span className="recommendation-location">
+                  {t.about.recommendation.location}
                 </span>
               </div>
-            ))}
+
+              <span className="recommendation-period">
+                {t.about.recommendation.period}
+              </span>
+            </div>
+
+            <blockquote className="recommendation-quote">
+              <p>{t.about.recommendation.quote}</p>
+            </blockquote>
+
+            <div className="recommendation-letter">
+              {t.about.recommendation.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+
+              <div className="recommendation-results">
+                <h3>{t.about.recommendation.resultsTitle}</h3>
+                <ul>
+                  {t.about.recommendation.results.map((result) => (
+                    <li key={result}>{result}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="recommendation-closing">
+                {t.about.recommendation.closing}
+              </p>
+            </div>
+
+            <ul className="recommendation-highlights">
+              {t.about.recommendation.highlights.map((highlight) => (
+                <li
+                  className="recommendation-highlight"
+                  key={highlight.label}
+                >
+                  <span className="recommendation-highlight-value">
+                    {highlight.value}
+                  </span>
+                  <span className="recommendation-highlight-label">
+                    {highlight.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="recommendation-signature">
+              <div className="recommendation-signature-copy">
+                <span className="recommendation-signature-name">
+                  {t.about.recommendation.signatureName}
+                </span>
+                <span className="recommendation-signature-role">
+                  {t.about.recommendation.signatureRole}
+                </span>
+              </div>
+
+              <div className="recommendation-actions">
+                <a
+                  className="recommendation-link"
+                  href={recommendationUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t.about.recommendation.action}
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span className="recommendation-file-note">
+                  {t.about.recommendation.fileNote}
+                </span>
+              </div>
+            </div>
           </div>
         </Panel>
+      </section>
+
+      <section className="process-strip">
+        <div className="process-strip-heading">
+          <span className="eyebrow">{t.about.process.eyebrow}</span>
+          <h2>{t.about.process.title}</h2>
+        </div>
+
+        <ol className="process-line">
+          {processSteps.map((step) => (
+            <li
+              className="process-line-item"
+              key={step.id}
+              title={step.description[language]}
+            >
+              <span className="process-line-number">{step.number}</span>
+              <span className="process-line-title">
+                {step.title[language]}
+              </span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="section contact-panel">
