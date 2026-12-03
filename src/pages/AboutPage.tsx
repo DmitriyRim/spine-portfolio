@@ -14,7 +14,7 @@ export default function AboutPage() {
   const { language, t } = useLanguage()
   useDocumentTitle(t.meta.about)
 
-  const recommendationUrl = `${import.meta.env.BASE_URL}recommendation/recommendation-letter.pdf`
+  const recommendationUrl = `#`
 
   return (
     <>
@@ -272,9 +272,9 @@ export default function AboutPage() {
               <div className="recommendation-actions">
                 <a
                   className="recommendation-link"
-                  href={recommendationUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                  // href={recommendationUrl}
+                  // target="_blank"
+                  // rel="noreferrer"
                 >
                   {t.about.recommendation.action}
                   <span aria-hidden="true">↗</span>
