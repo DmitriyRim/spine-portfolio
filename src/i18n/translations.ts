@@ -1,3 +1,5 @@
+import type { MediaCategory } from '../data/media'
+
 export type Language = 'ru' | 'en'
 
 export interface Translation {
@@ -58,58 +60,22 @@ export interface Translation {
       description: string
       viewAll: string
       videoUnsupported: string
+      play: string
+      close: string
+      previous: string
+      next: string
+      categories: Record<MediaCategory, string>
     }
     animationShowroom: {
       eyebrow: string
       title: string
       description: string
       filtersLabel: string
-      filters: {
-        all: string
-        worlds: string
-        objects: string
-        rewards: string
-        showreel: string
-      }
+      filters: { all: string } & Record<MediaCategory, string>
       playLabel: string
-      videoUnsupported: string
-    }
-    soloAnimations: {
-      eyebrow: string
-      title: string
-      description: string
-      countLabel: string
-      filtersLabel: string
-      filters: {
-        all: string
-        environment: string
-        objects: string
-        events: string
-        character: string
-        ui: string
-      }
-      openLabel: string
-      playLabel: string
-      closeLabel: string
       previousLabel: string
       nextLabel: string
       videoUnsupported: string
-    }
-    showreels: {
-      eyebrow: string
-      title: string
-      description: string
-      featuredEyebrow: string
-      play: string
-      close: string
-      previous: string
-      next: string
-      categories: {
-        environment: string
-        objects: string
-        gameplay: string
-        ui: string
-      }
     }
     cta: {
       title: string
@@ -256,50 +222,6 @@ export const translations: Record<Language, Translation> = {
         description: 'Подборка моих любимых проектов',
         viewAll: 'Все проекты',
         videoUnsupported: 'Ваш браузер не поддерживает видео.',
-      },
-      animationShowroom: {
-        eyebrow: 'ГАЛЕРЕЯ ДВИЖЕНИЯ',
-        title: 'Витрина анимации',
-        description: 'Посмотрите мои анимационные работы в действии',
-        filtersLabel: 'Категории анимации',
-        filters: {
-          all: 'Все',
-          worlds: 'Миры',
-          objects: 'Объекты',
-          rewards: 'Награды',
-          showreel: 'Шоурил',
-        },
-        playLabel: 'Воспроизвести',
-        videoUnsupported: 'Ваш браузер не поддерживает видео.',
-      },
-      soloAnimations: {
-        eyebrow: 'SPINE 2D · ИЗБРАННАЯ АНИМАЦИЯ',
-        title: 'Соло-анимации',
-        description:
-          'Подборка готовых к интеграции 2D-анимаций, движения окружения и интерактивных деталей.',
-        countLabel: 'АНИМАЦИЙ',
-        filtersLabel: 'Фильтр анимаций по категории',
-        filters: {
-          all: 'Все',
-          environment: 'Окружение',
-          objects: 'Объекты',
-          events: 'События',
-          character: 'Персонаж',
-          ui: 'Интерфейс',
-        },
-        openLabel: 'Открыть анимацию',
-        playLabel: 'Воспроизвести анимацию',
-        closeLabel: 'Закрыть анимацию',
-        previousLabel: 'Предыдущая анимация',
-        nextLabel: 'Следующая анимация',
-        videoUnsupported: 'Ваш браузер не поддерживает воспроизведение видео.',
-      },
-      showreels: {
-        eyebrow: 'ШОУРИЛЫ',
-        title: 'Шоурилы и анимации',
-        description:
-          'Подборка анимационных клипов, игровых сцен и творческих проектов.',
-        featuredEyebrow: 'ИЗБРАННЫЙ ШОУРИЛ',
         play: 'Воспроизвести',
         close: 'Закрыть видео',
         previous: 'Предыдущее видео',
@@ -308,8 +230,29 @@ export const translations: Record<Language, Translation> = {
           environment: 'Окружение',
           objects: 'Объекты',
           gameplay: 'Игровые события',
+          events: 'События',
+          character: 'Персонаж',
           ui: 'UI и эффекты',
         },
+      },
+      animationShowroom: {
+        eyebrow: 'ГАЛЕРЕЯ ДВИЖЕНИЯ',
+        title: 'Витрина анимации',
+        description: 'Посмотрите мои анимационные работы в действии',
+        filtersLabel: 'Фильтр анимаций по категории',
+        filters: {
+          all: 'Все',
+          environment: 'Окружение',
+          objects: 'Объекты',
+          gameplay: 'Игровые события',
+          events: 'События',
+          character: 'Персонаж',
+          ui: 'Интерфейс',
+        },
+        playLabel: 'Воспроизвести анимацию',
+        previousLabel: 'Предыдущая анимация',
+        nextLabel: 'Следующая анимация',
+        videoUnsupported: 'Ваш браузер не поддерживает воспроизведение видео.',
       },
       cta: {
         title: 'Создадим что-то живое?',
@@ -561,50 +504,6 @@ export const translations: Record<Language, Translation> = {
         description: 'A selection of my favorite projects',
         viewAll: 'View all projects',
         videoUnsupported: 'Your browser does not support video.',
-      },
-      animationShowroom: {
-        eyebrow: 'MOTION GALLERY',
-        title: 'Animation Showroom',
-        description: 'Explore my animation work in action',
-        filtersLabel: 'Animation categories',
-        filters: {
-          all: 'All',
-          worlds: 'Worlds',
-          objects: 'Objects',
-          rewards: 'Rewards',
-          showreel: 'Showreel',
-        },
-        playLabel: 'Play',
-        videoUnsupported: 'Your browser does not support video.',
-      },
-      soloAnimations: {
-        eyebrow: 'SPINE 2D · SELECTED MOTION',
-        title: 'Solo Animations',
-        description:
-          'A curated collection of game-ready 2D animation, environmental motion and interactive details.',
-        countLabel: 'ANIMATIONS',
-        filtersLabel: 'Filter animations by category',
-        filters: {
-          all: 'All',
-          environment: 'Environment',
-          objects: 'Objects',
-          events: 'Events',
-          character: 'Character',
-          ui: 'User interface',
-        },
-        openLabel: 'Open animation',
-        playLabel: 'Play animation',
-        closeLabel: 'Close animation',
-        previousLabel: 'Previous animation',
-        nextLabel: 'Next animation',
-        videoUnsupported: 'Your browser does not support video playback.',
-      },
-      showreels: {
-        eyebrow: 'SHOWREELS',
-        title: 'Showreels',
-        description:
-          'Selected animation clips, game scenes, and creative projects.',
-        featuredEyebrow: 'FEATURED REEL',
         play: 'Play video',
         close: 'Close video',
         previous: 'Previous video',
@@ -613,8 +512,29 @@ export const translations: Record<Language, Translation> = {
           environment: 'Environment',
           objects: 'Objects',
           gameplay: 'Game events',
+          events: 'Events',
+          character: 'Character',
           ui: 'UI & special',
         },
+      },
+      animationShowroom: {
+        eyebrow: 'MOTION GALLERY',
+        title: 'Animation Showroom',
+        description: 'Explore my animation work in action',
+        filtersLabel: 'Filter animations by category',
+        filters: {
+          all: 'All',
+          environment: 'Environment',
+          objects: 'Objects',
+          gameplay: 'Game events',
+          events: 'Events',
+          character: 'Character',
+          ui: 'User interface',
+        },
+        playLabel: 'Play animation',
+        previousLabel: 'Previous animation',
+        nextLabel: 'Next animation',
+        videoUnsupported: 'Your browser does not support video playback.',
       },
       cta: {
         title: 'Shall we create something alive?',

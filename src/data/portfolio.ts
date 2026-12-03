@@ -1,28 +1,6 @@
-import projectAurora from '../assets/project-aurora.jpg'
-import projectCozy from '../assets/project-cozy.jpg'
-import projectShadow from '../assets/project-shadow.jpg'
-
 export interface LocalizedText {
   ru: string
   en: string
-}
-
-export type MotionKind = 'idle' | 'move' | 'combat' | 'fx'
-
-export interface Project {
-  id: string
-  title: LocalizedText
-  category: LocalizedText
-  tag: string
-  image: string
-  label: LocalizedText
-}
-
-export interface MotionFrame {
-  id: string
-  kind: MotionKind
-  figure: string
-  label: LocalizedText
 }
 
 export interface ExperienceItem {
@@ -54,93 +32,6 @@ export const site = {
   artstation: 'https://www.artstation.com/',
   behance: 'https://www.behance.net/',
 } as const
-
-export const projects: Project[] = [
-  {
-    id: 'aurora',
-    title: { ru: 'Project Aurora', en: 'Project Aurora' },
-    category: {
-      ru: 'Анимация персонажа и эффектов',
-      en: 'Character & FX animation',
-    },
-    tag: 'Spine 2D',
-    image: projectAurora,
-    label: { ru: 'Aurora', en: 'Aurora' },
-  },
-  {
-    id: 'shadow-path',
-    title: { ru: 'Shadow Path', en: 'Shadow Path' },
-    category: {
-      ru: 'Боевая анимация',
-      en: 'Combat animation',
-    },
-    tag: 'Spine 2D',
-    image: projectShadow,
-    label: { ru: 'Shadow Path', en: 'Shadow Path' },
-  },
-  {
-    id: 'cozy-tales',
-    title: { ru: 'Cozy Tales', en: 'Cozy Tales' },
-    category: {
-      ru: 'Анимация персонажа',
-      en: 'Character animation',
-    },
-    tag: 'Spine 2D',
-    image: projectCozy,
-    label: { ru: 'Cozy Tales', en: 'Cozy Tales' },
-  },
-]
-
-export const motionFrames: MotionFrame[] = [
-  {
-    id: 'idle-1',
-    kind: 'idle',
-    figure: '🦊',
-    label: { ru: 'Idle — цикл 1', en: 'Idle — loop 1' },
-  },
-  {
-    id: 'idle-2',
-    kind: 'idle',
-    figure: '🦊',
-    label: { ru: 'Idle — цикл 2', en: 'Idle — loop 2' },
-  },
-  {
-    id: 'move-1',
-    kind: 'move',
-    figure: '🦊',
-    label: { ru: 'Move — цикл 1', en: 'Move — loop 1' },
-  },
-  {
-    id: 'move-2',
-    kind: 'move',
-    figure: '🦊',
-    label: { ru: 'Move — цикл 2', en: 'Move — loop 2' },
-  },
-  {
-    id: 'combat-1',
-    kind: 'combat',
-    figure: '🦊',
-    label: { ru: 'Combat — цикл 1', en: 'Combat — loop 1' },
-  },
-  {
-    id: 'combat-2',
-    kind: 'combat',
-    figure: '🦊',
-    label: { ru: 'Combat — цикл 2', en: 'Combat — loop 2' },
-  },
-  {
-    id: 'fx-1',
-    kind: 'fx',
-    figure: '✨',
-    label: { ru: 'FX — эффект 1', en: 'FX — effect 1' },
-  },
-  {
-    id: 'fx-2',
-    kind: 'fx',
-    figure: '✨',
-    label: { ru: 'FX — эффект 2', en: 'FX — effect 2' },
-  },
-]
 
 export const skillItems: LocalizedText[] = [
   { ru: 'Spine 2D', en: 'Spine 2D' },

@@ -35,7 +35,7 @@
   gap: 16px;
 }
 
-.showreel-card {
+.selected-work-card {
   min-width: 0;
   overflow: hidden;
   border: 1px solid rgba(225, 227, 202, 0.14);
@@ -48,13 +48,13 @@
     border-color 0.25s ease;
 }
 
-.showreel-card:hover {
+.selected-work-card:hover {
   transform: translateY(-4px);
   border-color: rgba(197, 216, 154, 0.34);
   box-shadow: var(--shadow-main);
 }
 
-.showreel-card__media {
+.selected-work-card__media {
   position: relative;
   display: block;
   width: 100%;
@@ -67,7 +67,7 @@
   cursor: pointer;
 }
 
-.showreel-card__fallback {
+.selected-work-card__fallback {
   position: absolute;
   inset: 0;
   background:
@@ -75,7 +75,7 @@
     linear-gradient(160deg, #1e322b, #121f1c);
 }
 
-.showreel-card__fallback img {
+.selected-work-card__fallback img {
   position: absolute;
   top: 14px;
   left: 14px;
@@ -86,8 +86,8 @@
   transform: rotate(-8deg);
 }
 
-.showreel-card__poster,
-.showreel-card__media video {
+.selected-work-card__poster,
+.selected-work-card__media video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -96,11 +96,11 @@
   transition: transform 0.45s ease;
 }
 
-.showreel-card__media video {
+.selected-work-card__media video {
   z-index: 1;
 }
 
-.showreel-card__media::after {
+.selected-work-card__media::after {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -114,12 +114,12 @@
   content: '';
 }
 
-.showreel-card__media:hover .showreel-card__poster,
-.showreel-card__media:hover video {
+.selected-work-card__media:hover .selected-work-card__poster,
+.selected-work-card__media:hover video {
   transform: scale(1.035);
 }
 
-.showreel-card__shade {
+.selected-work-card__shade {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -133,19 +133,7 @@
   pointer-events: none;
 }
 
-.showreel-card__play {
-  z-index: 3;
-  pointer-events: none;
-}
-
-.showreel-card__media:hover .showreel-card__play {
-  border-color: var(--color-leaf);
-  background: var(--color-leaf);
-  color: #17221c;
-  transform: translate(-50%, -50%) scale(1.04);
-}
-
-.showreel-card__overlay {
+.selected-work-card__overlay {
   position: absolute;
   z-index: 2;
   inset: auto 0 0;
@@ -157,12 +145,12 @@
   pointer-events: none;
 }
 
-.showreel-card__text {
+.selected-work-card__text {
   display: block;
   min-width: 0;
 }
 
-.showreel-card__title {
+.selected-work-card__title {
   display: block;
   overflow: hidden;
   color: var(--color-cream);
@@ -174,7 +162,7 @@
   white-space: nowrap;
 }
 
-.showreel-card__subtitle {
+.selected-work-card__subtitle {
   display: block;
   overflow: hidden;
   margin-top: 3px;
@@ -185,7 +173,7 @@
   white-space: nowrap;
 }
 
-.showreel-card__tag {
+.selected-work-card__tag {
   flex: none;
   padding: 4px 9px;
   border: 1px solid rgba(240, 223, 194, 0.28);
@@ -199,7 +187,7 @@
   white-space: nowrap;
 }
 
-.showreel-modal {
+.selected-work-modal {
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -208,10 +196,10 @@
   place-items: center;
   background: rgba(3, 9, 8, 0.88);
   backdrop-filter: blur(9px);
-  animation: showreel-fade 0.2s ease;
+  animation: selected-work-fade 0.2s ease;
 }
 
-.showreel-modal__dialog {
+.selected-work-modal__dialog {
   position: relative;
   width: min(100%, 1000px);
   max-height: 92vh;
@@ -222,7 +210,7 @@
   box-shadow: 0 25px 90px rgba(0, 0, 0, 0.6);
 }
 
-.showreel-modal__close {
+.selected-work-modal__close {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -241,24 +229,24 @@
   cursor: pointer;
 }
 
-.showreel-modal__video {
+.selected-work-modal__video {
   position: relative;
   display: grid;
   aspect-ratio: 16 / 9;
   background: #050a09;
 }
 
-.showreel-modal__video video {
+.selected-work-modal__video video {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.showreel-modal__video video.is-hidden {
+.selected-work-modal__video video.is-hidden {
   display: none;
 }
 
-.showreel-modal__placeholder {
+.selected-work-modal__placeholder {
   position: absolute;
   inset: 0;
   display: grid;
@@ -272,28 +260,28 @@
   text-align: center;
 }
 
-.showreel-modal__placeholder img {
+.selected-work-modal__placeholder img {
   width: 92px;
   height: 92px;
   object-fit: contain;
   opacity: 0.32;
 }
 
-.showreel-modal__placeholder-title {
+.selected-work-modal__placeholder-title {
   color: var(--color-cream);
   font-family: var(--font-heading);
   font-size: clamp(22px, 2.4vw, 30px);
   line-height: 1.1;
 }
 
-.showreel-modal__placeholder-meta {
+.selected-work-modal__placeholder-meta {
   color: var(--color-muted);
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-.showreel-modal__info {
+.selected-work-modal__info {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -301,7 +289,7 @@
   padding: 16px 20px 18px;
 }
 
-.showreel-modal__info h3 {
+.selected-work-modal__info h3 {
   margin: 4px 0;
   color: var(--color-cream);
   font-family: var(--font-heading);
@@ -309,18 +297,18 @@
   line-height: 1.2;
 }
 
-.showreel-modal__info p {
+.selected-work-modal__info p {
   margin: 0;
   color: var(--color-muted);
   font-size: 12px;
 }
 
-.showreel-modal__nav {
+.selected-work-modal__nav {
   display: flex;
   gap: 8px;
 }
 
-.showreel-modal__nav button {
+.selected-work-modal__nav button {
   display: grid;
   width: 36px;
   height: 36px;
@@ -337,13 +325,13 @@
     color 0.2s ease;
 }
 
-.showreel-modal__nav button:hover {
+.selected-work-modal__nav button:hover {
   border-color: var(--color-leaf);
   background: var(--color-leaf);
   color: #17221c;
 }
 
-@keyframes showreel-fade {
+@keyframes selected-work-fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
@@ -372,31 +360,30 @@
     gap: 12px;
   }
 
-  .showreel-modal {
+  .selected-work-modal {
     padding: 8px;
   }
 
-  .showreel-modal__info {
+  .selected-work-modal__info {
     align-items: flex-start;
     padding: 13px 15px 15px;
   }
 
-  .showreel-modal__info h3 {
+  .selected-work-modal__info h3 {
     font-size: 19px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .showreel-modal,
-  .showreel-card,
-  .showreel-card__poster,
-  .showreel-card__media video,
-  .showreel-card__play {
+  .selected-work-modal,
+  .selected-work-card,
+  .selected-work-card__poster,
+  .selected-work-card__media video {
     animation: none;
     transition: none;
   }
 
-  .showreel-card:hover {
+  .selected-work-card:hover {
     transform: none;
   }
 }

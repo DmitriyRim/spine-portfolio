@@ -3,8 +3,8 @@ import { CtaSection } from '../components/CtaSection'
 import { Hero } from '../components/Hero'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useLanguage } from '../i18n/useLanguage'
-import Showreels from '../components/showreels/Showreels'
-import SoloAnimations from '../components/solo-animations/SoloAnimations'
+import SelectedWorks from '../components/selected-works/SelectedWorks'
+import AnimationShowroom from '../components/animation-showroom/AnimationShowroom'
 
 export default function HomePage() {
   const { t } = useLanguage()
@@ -23,7 +23,7 @@ export default function HomePage() {
         }
         description={t.home.hero.description}
       >
-        <a className="btn" href="#showreels">
+        <a className="btn" href="#selected-works">
           {t.home.hero.primaryAction}{' '}
           <span aria-hidden="true">↗</span>
         </a>
@@ -32,11 +32,11 @@ export default function HomePage() {
         </Link>
       </Hero>
 
-      <Showreels />
+      <SelectedWorks />
       <div className="showcase-divider" aria-hidden="true">
         <span />
       </div>
-      <SoloAnimations />
+      <AnimationShowroom />
       <CtaSection />
     </>
   )
