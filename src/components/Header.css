@@ -53,7 +53,7 @@
   height: 2px;
   border-radius: 2px;
   background: var(--color-leaf);
-  content: '';
+  content: "";
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.22s ease;

@@ -1,10 +1,10 @@
-import { site } from '../data/portfolio'
-import { useLanguage } from '../i18n/useLanguage'
-import leafMark from '../assets/generated/leaf-mark.png'
-import './CtaSection.css'
+import { site } from "../data/portfolio";
+import { useLanguage } from "../i18n/useLanguage";
+import leafMark from "../assets/generated/leaf-mark.png";
+import "./CtaSection.css";
 
 export function CtaSection() {
-  const { t } = useLanguage()
+  const { t } = useLanguage();
 
   return (
     <section className="cta">
@@ -17,5 +17,5 @@ export function CtaSection() {
         {t.home.cta.button} <span aria-hidden="true">↗</span>
       </a>
     </section>
-  )
+  );
 }

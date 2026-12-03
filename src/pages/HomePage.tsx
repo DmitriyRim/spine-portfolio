@@ -1,14 +1,14 @@
-import { Link } from 'react-router-dom'
-import { CtaSection } from '../components/CtaSection'
-import { Hero } from '../components/Hero'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { useLanguage } from '../i18n/useLanguage'
-import SelectedWorks from '../components/selected-works/SelectedWorks'
-import AnimationShowroom from '../components/animation-showroom/AnimationShowroom'
+import { Link } from "react-router-dom";
+import { CtaSection } from "../components/CtaSection";
+import { Hero } from "../components/Hero";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useLanguage } from "../i18n/useLanguage";
+import SelectedWorks from "../components/selected-works/SelectedWorks";
+import AnimationShowroom from "../components/animation-showroom/AnimationShowroom";
 
 export default function HomePage() {
-  const { t } = useLanguage()
-  useDocumentTitle(t.meta.home)
+  const { t } = useLanguage();
+  useDocumentTitle(t.meta.home);
 
   return (
     <>
@@ -24,8 +24,7 @@ export default function HomePage() {
         description={t.home.hero.description}
       >
         <a className="btn" href="#selected-works">
-          {t.home.hero.primaryAction}{' '}
-          <span aria-hidden="true">↗</span>
+          {t.home.hero.primaryAction} <span aria-hidden="true">↗</span>
         </a>
         <Link className="btn secondary" to="/about">
           {t.home.hero.secondaryAction}
@@ -39,5 +38,5 @@ export default function HomePage() {
       <AnimationShowroom />
       <CtaSection />
     </>
-  )
+  );
 }

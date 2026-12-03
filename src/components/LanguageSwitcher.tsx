@@ -1,11 +1,11 @@
-import { useLanguage } from '../i18n/useLanguage'
-import type { Language } from '../i18n/translations'
-import './LanguageSwitcher.css'
+import { useLanguage } from "../i18n/useLanguage";
+import type { Language } from "../i18n/translations";
+import "./LanguageSwitcher.css";
 
-const languages: Language[] = ['ru', 'en']
+const languages: Language[] = ["ru", "en"];
 
 export function LanguageSwitcher() {
-  const { language, setLanguage, t } = useLanguage()
+  const { language, setLanguage, t } = useLanguage();
 
   return (
     <div
@@ -17,7 +17,7 @@ export function LanguageSwitcher() {
         <button
           key={item}
           type="button"
-          className={item === language ? 'active' : undefined}
+          className={item === language ? "active" : undefined}
           aria-pressed={item === language}
           onClick={() => setLanguage(item)}
         >
@@ -25,5 +25,5 @@ export function LanguageSwitcher() {
         </button>
       ))}
     </div>
-  )
+  );
 }

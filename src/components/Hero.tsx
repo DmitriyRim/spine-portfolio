@@ -1,16 +1,16 @@
-import type { CSSProperties, ReactNode } from 'react'
-import portfolioHero from '../assets/generated/hero-portfolio.webp'
-import aboutHero from '../assets/generated/hero-about.webp'
-import { Header } from './Header'
-import './Hero.css'
+import type { CSSProperties, ReactNode } from "react";
+import portfolioHero from "../assets/generated/hero-portfolio.webp";
+import aboutHero from "../assets/generated/hero-about.webp";
+import { Header } from "./Header";
+import "./Hero.css";
 
 interface HeroProps {
-  eyebrow: string
-  title: ReactNode
-  subtitle?: string
-  description: string
-  variant?: 'home' | 'about'
-  children: ReactNode
+  eyebrow: string;
+  title: ReactNode;
+  subtitle?: string;
+  description: string;
+  variant?: "home" | "about";
+  children: ReactNode;
 }
 
 export function Hero({
@@ -18,17 +18,17 @@ export function Hero({
   title,
   subtitle,
   description,
-  variant = 'home',
+  variant = "home",
   children,
 }: HeroProps) {
-  const image = variant === 'about' ? aboutHero : portfolioHero
+  const image = variant === "about" ? aboutHero : portfolioHero;
   const heroStyle = {
-    '--hero-image': `url("${image}")`,
-  } as CSSProperties
+    "--hero-image": `url("${image}")`,
+  } as CSSProperties;
 
   return (
     <section
-      className={`hero ${variant === 'about' ? 'hero--about' : 'hero--home'}`}
+      className={`hero ${variant === "about" ? "hero--about" : "hero--home"}`}
       style={heroStyle}
     >
       <div className="hero-shade" aria-hidden="true" />
@@ -44,5 +44,5 @@ export function Hero({
       </div>
       <div className="hero-bottom-fade" aria-hidden="true" />
     </section>
-  )
+  );
 }

@@ -13,7 +13,7 @@ const filters = [
   "events",
   "character",
   "ui",
-  "icons"
+  "icons",
 ] as const;
 
 type Filter = (typeof filters)[number];

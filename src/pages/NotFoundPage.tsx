@@ -1,12 +1,12 @@
-import { Link } from 'react-router-dom'
-import { Header } from '../components/Header'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { useLanguage } from '../i18n/useLanguage'
-import './NotFoundPage.css'
+import { Link } from "react-router-dom";
+import { Header } from "../components/Header";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useLanguage } from "../i18n/useLanguage";
+import "./NotFoundPage.css";
 
 export default function NotFoundPage() {
-  const { t } = useLanguage()
-  useDocumentTitle(t.meta.notFound)
+  const { t } = useLanguage();
+  useDocumentTitle(t.meta.notFound);
 
   return (
     <>
@@ -22,5 +22,5 @@ export default function NotFoundPage() {
         </Link>
       </section>
     </>
-  )
+  );
 }

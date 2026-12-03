@@ -1,10 +1,10 @@
-import { Outlet } from 'react-router-dom'
-import { useLanguage } from '../i18n/useLanguage'
-import { Footer } from './Footer'
-import './Layout.css'
+import { Outlet } from "react-router-dom";
+import { useLanguage } from "../i18n/useLanguage";
+import { Footer } from "./Footer";
+import "./Layout.css";
 
 export function Layout() {
-  const { t } = useLanguage()
+  const { t } = useLanguage();
 
   return (
     <div className="site-shell">
@@ -16,5 +16,5 @@ export function Layout() {
       </main>
       <Footer />
     </div>
-  )
+  );
 }

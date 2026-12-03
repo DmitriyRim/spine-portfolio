@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
 
-@import './variables.css';
+@import "./variables.css";
 
 *,
 *::before,
@@ -19,7 +19,11 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 50% -18%, rgba(59, 83, 64, 0.2), transparent 52%),
+    radial-gradient(
+      ellipse at 50% -18%,
+      rgba(59, 83, 64, 0.2),
+      transparent 52%
+    ),
     #0e1717;
   color: var(--color-cream);
   font-family: var(--font-main);
@@ -178,7 +182,7 @@ h3 {
   border-top: 7px solid transparent;
   border-bottom: 7px solid transparent;
   border-left: 11px solid currentColor;
-  content: '';
+  content: "";
 }
 
 .player-play:hover {
@@ -253,8 +257,13 @@ h3 {
 .showcase-divider::after {
   height: 1px;
   flex: 1;
-  background: linear-gradient(90deg, transparent, rgba(240, 223, 194, 0.22), transparent);
-  content: '';
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(240, 223, 194, 0.22),
+    transparent
+  );
+  content: "";
 }
 
 .showcase-divider span {

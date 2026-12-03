@@ -24,7 +24,7 @@
   background-image:
     linear-gradient(
       180deg,
-      rgba(25, 38, 35, 0.10) 0%,
+      rgba(25, 38, 35, 0.1) 0%,
       rgba(17, 27, 26, 0.22) 48%,
       rgba(9, 15, 14, 0.48) 100%
     ),
@@ -37,7 +37,7 @@
     to bottom,
     transparent 0,
     rgba(0, 0, 0, 0.04) 38px,
-    rgba(0, 0, 0, 0.20) 88px,
+    rgba(0, 0, 0, 0.2) 88px,
     rgba(0, 0, 0, 0.62) 145px,
     #000 220px
   );
@@ -45,7 +45,7 @@
     to bottom,
     transparent 0,
     rgba(0, 0, 0, 0.04) 38px,
-    rgba(0, 0, 0, 0.20) 88px,
+    rgba(0, 0, 0, 0.2) 88px,
     rgba(0, 0, 0, 0.62) 145px,
     #000 220px
   );
@@ -76,14 +76,14 @@
     -webkit-mask-image: linear-gradient(
       to bottom,
       transparent 0,
-      rgba(0, 0, 0, 0.10) 35px,
+      rgba(0, 0, 0, 0.1) 35px,
       rgba(0, 0, 0, 0.45) 95px,
       #000 175px
     );
     mask-image: linear-gradient(
       to bottom,
       transparent 0,
-      rgba(0, 0, 0, 0.10) 35px,
+      rgba(0, 0, 0, 0.1) 35px,
       rgba(0, 0, 0, 0.45) 95px,
       #000 175px
     );

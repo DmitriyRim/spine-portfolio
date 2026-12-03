@@ -13,8 +13,7 @@ export default function SelectedWorks() {
   const { t } = useLanguage();
   const copy = t.home.selectedWorks;
   const [active, setActive] = useState<MediaItem | null>(null);
-  const categoryName = (category: MediaCategory) =>
-    copy.categories[category];
+  const categoryName = (category: MediaCategory) => copy.categories[category];
   const navigate = useCallback((direction: -1 | 1) => {
     setActive((current) => {
       if (!current) return current;

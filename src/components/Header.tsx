@@ -1,12 +1,12 @@
-import { Link, NavLink } from 'react-router-dom'
-import { site } from '../data/portfolio'
-import { useLanguage } from '../i18n/useLanguage'
-import { LanguageSwitcher } from './LanguageSwitcher'
-import leafMark from '../assets/logo.png'
-import './Header.css'
+import { Link, NavLink } from "react-router-dom";
+import { site } from "../data/portfolio";
+import { useLanguage } from "../i18n/useLanguage";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import leafMark from "../assets/logo.png";
+import "./Header.css";
 
 export function Header() {
-  const { t } = useLanguage()
+  const { t } = useLanguage();
 
   return (
     <header className="site-header">
@@ -19,13 +19,13 @@ export function Header() {
         <NavLink
           to="/"
           end
-          className={({ isActive }) => (isActive ? 'active' : undefined)}
+          className={({ isActive }) => (isActive ? "active" : undefined)}
         >
           {t.nav.portfolio}
         </NavLink>
         <NavLink
           to="/about"
-          className={({ isActive }) => (isActive ? 'active' : undefined)}
+          className={({ isActive }) => (isActive ? "active" : undefined)}
         >
           {t.nav.about}
         </NavLink>
@@ -56,5 +56,5 @@ export function Header() {
         <LanguageSwitcher />
       </div>
     </header>
-  )
+  );
 }

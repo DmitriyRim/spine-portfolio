@@ -1,20 +1,16 @@
-import { Hero } from '../components/Hero'
-import { Panel } from '../components/Panel'
-import {
-  contacts,
-  processSteps,
-  site,
-} from '../data/portfolio'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { useLanguage } from '../i18n/useLanguage'
-import leafMark from '../assets/generated/leaf-mark.png'
-import './AboutPage.css'
+import { Hero } from "../components/Hero";
+import { Panel } from "../components/Panel";
+import { contacts, processSteps, site } from "../data/portfolio";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useLanguage } from "../i18n/useLanguage";
+import leafMark from "../assets/generated/leaf-mark.png";
+import "./AboutPage.css";
 
 export default function AboutPage() {
-  const { language, t } = useLanguage()
-  useDocumentTitle(t.meta.about)
+  const { language, t } = useLanguage();
+  useDocumentTitle(t.meta.about);
 
-  const recommendationUrl = `#`
+  const recommendationUrl = `#`;
 
   return (
     <>
@@ -37,15 +33,11 @@ export default function AboutPage() {
           className="technical-skills-panel"
         >
           <div className="technical-skills">
-
             {t.about.skills.categories.map((category, index) => (
-              <div
-                className="skill-category"
-                key={category.id}
-              >
+              <div className="skill-category" key={category.id}>
                 <div className="skill-category-heading">
                   <span className="category-number">
-                    {String(index + 1).padStart(2, '0')}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <h3>{category.title}</h3>
@@ -63,13 +55,10 @@ export default function AboutPage() {
                 </div>
 
                 {category.note && (
-                  <p className="skill-category-note">
-                    {category.note}
-                  </p>
+                  <p className="skill-category-note">{category.note}</p>
                 )}
               </div>
             ))}
-
           </div>
         </Panel>
         <Panel
@@ -81,7 +70,7 @@ export default function AboutPage() {
             {t.about.competencies.items.map((item, index) => (
               <div className="competency-item" key={item}>
                 <span className="competency-mark" aria-hidden="true">
-                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
                 </span>
 
                 <span>{item}</span>
@@ -100,19 +89,14 @@ export default function AboutPage() {
             <div className="languages-list">
               {t.about.competencies.languages.map((language) => (
                 <div className="language-item" key={language.name}>
-                  <span className="language-name">
-                    {language.name}
-                  </span>
+                  <span className="language-name">{language.name}</span>
 
-                  <span className="language-level">
-                    {language.level}
-                  </span>
+                  <span className="language-level">{language.level}</span>
                 </div>
               ))}
             </div>
           </div>
         </Panel>
-
       </section>
       <section className="section about-grid about-grid--details">
         <Panel
@@ -121,7 +105,6 @@ export default function AboutPage() {
           className="experience-panel"
         >
           <article className="experience-company">
-
             <header className="experience-company-header">
               <div>
                 <h3>{t.about.experience.company}</h3>
@@ -135,14 +118,11 @@ export default function AboutPage() {
               </span>
             </header>
 
-            <p className="company-note">
-              {t.about.experience.companyNote}
-            </p>
+            <p className="company-note">{t.about.experience.companyNote}</p>
 
             <div className="timeline">
               {t.about.experience.positions.map((position) => (
                 <article className="timeline-item" key={position.id}>
-
                   <div className="timeline-topline">
                     <h4>{position.title}</h4>
                     <span>{position.period}</span>
@@ -150,9 +130,7 @@ export default function AboutPage() {
 
                   <ul className="timeline-description">
                     {position.responsibilities.map((item, index) => (
-                      <li key={`${position.id}-${index}`}>
-                        {item}
-                      </li>
+                      <li key={`${position.id}-${index}`}>{item}</li>
                     ))}
                   </ul>
 
@@ -161,15 +139,14 @@ export default function AboutPage() {
                       <span className="workload-icon">✦</span>
                       <span>
                         <b>
-                          {language === 'ru'
-                            ? 'Проектная нагрузка:'
-                            : 'Project workload:'}
-                        </b>{' '}
+                          {language === "ru"
+                            ? "Проектная нагрузка:"
+                            : "Project workload:"}
+                        </b>{" "}
                         {position.workload}
                       </span>
                     </div>
                   )}
-
                 </article>
               ))}
             </div>
@@ -195,7 +172,6 @@ export default function AboutPage() {
                 ))}
               </div>
             </div>
-
           </article>
         </Panel>
 
@@ -245,10 +221,7 @@ export default function AboutPage() {
 
             <ul className="recommendation-highlights">
               {t.about.recommendation.highlights.map((highlight) => (
-                <li
-                  className="recommendation-highlight"
-                  key={highlight.label}
-                >
+                <li className="recommendation-highlight" key={highlight.label}>
                   <span className="recommendation-highlight-value">
                     {highlight.value}
                   </span>
@@ -302,9 +275,7 @@ export default function AboutPage() {
               title={step.description[language]}
             >
               <span className="process-line-number">{step.number}</span>
-              <span className="process-line-title">
-                {step.title[language]}
-              </span>
+              <span className="process-line-title">{step.title[language]}</span>
             </li>
           ))}
         </ol>
@@ -321,7 +292,7 @@ export default function AboutPage() {
                 key={contact.id}
                 href={contact.href}
                 {...(contact.external
-                  ? { target: '_blank', rel: 'noreferrer' }
+                  ? { target: "_blank", rel: "noreferrer" }
                   : {})}
               >
                 {contact.icon ? (
@@ -341,5 +312,5 @@ export default function AboutPage() {
         />
       </section>
     </>
-  )
+  );
 }

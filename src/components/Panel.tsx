@@ -1,15 +1,20 @@
-import type { ReactNode } from 'react'
-import leafMark from '../assets/generated/leaf-mark.png'
-import './Panel.css'
+import type { ReactNode } from "react";
+import leafMark from "../assets/generated/leaf-mark.png";
+import "./Panel.css";
 
 interface PanelProps {
-  eyebrow: string
-  title: string
-  children: ReactNode
-  className?: string
+  eyebrow: string;
+  title: string;
+  children: ReactNode;
+  className?: string;
 }
 
-export function Panel({ eyebrow, title, children, className = '' }: PanelProps) {
+export function Panel({
+  eyebrow,
+  title,
+  children,
+  className = "",
+}: PanelProps) {
   return (
     <section className={`panel ${className}`.trim()}>
       <div className="panel-heading">
@@ -22,5 +27,5 @@ export function Panel({ eyebrow, title, children, className = '' }: PanelProps) 
       </div>
       {children}
     </section>
-  )
+  );
 }

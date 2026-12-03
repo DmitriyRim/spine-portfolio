@@ -7,11 +7,11 @@ export const showreels: MediaItem[] = [
     id: "events-01",
     title: {
       ru: "Анимация игровых событий",
-      en: "Game Event Animations"
+      en: "Game Event Animations",
     },
     description: {
       ru: "Комплексная анимация игровых событий, персонажей, интерактивных элементов и наградных механик. Сложные риги, органические деформации и визуальные эффекты.",
-      en: "Complex game event animations featuring characters, interactive elements, and reward mechanics. Advanced rigging, organic deformations, and visual effects."
+      en: "Complex game event animations featuring characters, interactive elements, and reward mechanics. Advanced rigging, organic deformations, and visual effects.",
     },
     category: "events",
     previewVideo: `${BASE}videos/showreel/showreel_final.mp4`,
@@ -23,11 +23,11 @@ export const showreels: MediaItem[] = [
     id: "gameplay-01",
     title: {
       ru: "Анимация токенов и иконок",
-      en: "Tokens & Icons Animation"
+      en: "Tokens & Icons Animation",
     },
     description: {
       ru: "Анимация игровых токенов, бонусов и мета-иконок. Псевдо-3D вращение, объёмные деформации, циклические анимации и сложные Action-анимации.",
-      en: "Animation of game tokens, boosters, and meta-game icons. Pseudo-3D rotation, volumetric deformations, seamless loops, and complex action animations."
+      en: "Animation of game tokens, boosters, and meta-game icons. Pseudo-3D rotation, volumetric deformations, seamless loops, and complex action animations.",
     },
     category: "icons",
     previewVideo: `${BASE}videos/showreel/showreel_icon.mp4`,
@@ -39,11 +39,11 @@ export const showreels: MediaItem[] = [
     id: "сore-01",
     title: {
       ru: "Анимация игровых механик",
-      en: "Core Gameplay Animation"
+      en: "Core Gameplay Animation",
     },
     description: {
       ru: "Анимация объектов игрового поля, трансформаций и специальных игровых механик. Разрушение, активация, взаимодействие объектов и визуальные эффекты в Spine.",
-      en: "Animation of game board items, transformations, and special gameplay mechanics. Destruction, activation, object interactions, and visual effects created in Spine."
+      en: "Animation of game board items, transformations, and special gameplay mechanics. Destruction, activation, object interactions, and visual effects created in Spine.",
     },
     category: "gameplay",
     previewVideo: `${BASE}videos/showreel/showreel_core_preview_v2.mp4`,
