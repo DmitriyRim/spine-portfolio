@@ -1,6 +1,6 @@
 import { site } from "../data/portfolio";
 import { useLanguage } from "../i18n/useLanguage";
-import leafMark from "../assets/generated/leaf-mark.png";
+import leafMark from "../assets/generated/leaf-heading-marker.webp";
 import "./CtaSection.css";
 
 export function CtaSection() {

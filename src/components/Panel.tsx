@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import leafMark from "../assets/generated/leaf-mark.png";
+import leafMark from "../assets/generated/leaf-heading-marker.webp";
 import "./Panel.css";
 
 interface PanelProps {

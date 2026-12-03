@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { useLanguage } from "../../i18n/useLanguage";
-import leafMark from "../../assets/generated/leaf-mark.png";
+import leafMark from "../../assets/generated/leaf-heading-marker.webp";
 import { SelectedWorkCard } from "./SelectedWorkCard";
 import { SelectedWorkModal } from "./SelectedWorkModal";
 import { showreels } from "../../data/showreels.data";

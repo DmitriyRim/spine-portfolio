@@ -3,7 +3,7 @@ import { Panel } from "../components/Panel";
 import { contacts, processSteps, site } from "../data/portfolio";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useLanguage } from "../i18n/useLanguage";
-import leafMark from "../assets/generated/leaf-mark.png";
+import leafMark from "../assets/generated/leaf-heading-marker.webp";
 import "./AboutPage.css";
 
 export default function AboutPage() {

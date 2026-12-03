@@ -152,6 +152,7 @@
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
+  padding-top: 5px;
 }
 
 .animation-showroom__thumbs::-webkit-scrollbar {

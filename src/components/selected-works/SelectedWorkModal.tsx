@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../../i18n/useLanguage";
-import leafMark from "../../assets/generated/leaf-mark.png";
+import leafMark from "../../assets/generated/leaf-heading-marker.webp";
 import type { MediaItem } from "../../data/media";
 
 interface Props {
