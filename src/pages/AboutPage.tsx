@@ -3,7 +3,6 @@ import { Panel } from "../components/Panel";
 import { contacts, processSteps, site } from "../data/portfolio";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useLanguage } from "../i18n/useLanguage";
-import leafMark from "../assets/generated/leaf-heading-marker.webp";
 import "./AboutPage.css";
 
 export default function AboutPage() {
@@ -279,37 +278,6 @@ export default function AboutPage() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section className="section contact-panel">
-        <div className="contact-copy">
-          <div className="eyebrow">{t.about.contact.eyebrow}</div>
-          <h2>{t.about.contact.title}</h2>
-          <p className="subtle">{t.about.contact.description}</p>
-          <div className="contact-row">
-            {contacts.map((contact) => (
-              <a
-                key={contact.id}
-                href={contact.href}
-                {...(contact.external
-                  ? { target: "_blank", rel: "noreferrer" }
-                  : {})}
-              >
-                {contact.icon ? (
-                  <span aria-hidden="true">{contact.icon} </span>
-                ) : null}
-                {contact.label}
-                {contact.external ? <span aria-hidden="true"> ↗</span> : null}
-              </a>
-            ))}
-          </div>
-        </div>
-        <img
-          className="contact-leaf-art"
-          src={leafMark}
-          alt=""
-          aria-hidden="true"
-        />
       </section>
     </>
   );

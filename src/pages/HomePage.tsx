@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { CtaSection } from "../components/CtaSection";
 import { Hero } from "../components/Hero";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useLanguage } from "../i18n/useLanguage";
@@ -36,7 +35,6 @@ export default function HomePage() {
         <span />
       </div>
       <AnimationShowroom />
-      <CtaSection />
     </>
   );
 }
