@@ -7,7 +7,7 @@ import { showreels } from "../../data/showreels.data";
 import type { MediaCategory, MediaItem } from "../../data/media";
 import "./selected-works.css";
 
-const visibleWorks = showreels.slice(0, 3);
+const visibleWorks = showreels.slice(0, 6);
 
 export default function SelectedWorks() {
   const { t } = useLanguage();

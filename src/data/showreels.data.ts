@@ -51,4 +51,20 @@ export const showreels: MediaItem[] = [
     duration: "00:14",
     year: 2026,
   },
+  {
+    id: "ui-01",
+    title: {
+      ru: "UI и специальные анимации",
+      en: "UI & Special Animations"
+    },
+    description: {
+      ru: "Анимация игровых интерфейсов, персонажей и наградных механик. Выразительные Action-анимации, циклические Idle, сложные трансформации и специальные визуальные эффекты в Spine.",
+      en: "Animation of game interfaces, characters, and reward mechanics. Expressive action animations, idle loops, complex transformations, and special visual effects created in Spine."
+    },
+    category: "ui",
+    previewVideo: `${BASE}videos/showreel/showreel_Special_Animations.mp4`,
+    video: `${BASE}videos/showreel/showreel_Special_Animations.mp4`,
+    duration: "00:14",
+    year: 2026,
+  },
 ];

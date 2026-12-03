@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLanguage } from "../../i18n/useLanguage";
-import leafMark from "../../assets/generated/leaf-heading-marker.webp";
-import { animationItems } from "../../data/animations.data";
-import type { MediaItem } from "../../data/media";
+import { useLanguage } from "../i18n/useLanguage";
+import leafMark from "../assets/generated/leaf-heading-marker.webp";
+import { animationItems } from "../data/animations.data";
+import type { MediaItem } from "../data/media";
 import "./animation-showroom.css";
 
 const filters = [

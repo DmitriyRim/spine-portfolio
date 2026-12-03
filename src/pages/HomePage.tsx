@@ -3,7 +3,7 @@ import { Hero } from "../components/Hero";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useLanguage } from "../i18n/useLanguage";
 import SelectedWorks from "../components/selected-works/SelectedWorks";
-import AnimationShowroom from "../components/animation-showroom/AnimationShowroom";
+import AnimationShowroom from "../components/AnimationShowroom";
 
 export default function HomePage() {
   const { t } = useLanguage();
