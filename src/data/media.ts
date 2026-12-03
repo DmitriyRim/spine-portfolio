@@ -7,7 +7,8 @@ export type MediaCategory =
   | "events"
   | "character"
   | "ui"
-  | "icons";
+  | "icons"
+  | "meta";
 
 export interface MediaItem {
   id: string;

@@ -256,6 +256,7 @@ export const translations: Record<Language, Translation> = {
           character: "Персонаж",
           ui: "UI и эффекты",
           icons: "Иконки",
+          meta: "Мета"
         },
       },
       animationShowroom: {
@@ -272,6 +273,7 @@ export const translations: Record<Language, Translation> = {
           character: "Персонаж",
           ui: "Интерфейс",
           icons: "Иконки",
+          meta: "Мета"
         },
         playLabel: "Воспроизвести анимацию",
         previousLabel: "Предыдущая анимация",
@@ -571,6 +573,7 @@ export const translations: Record<Language, Translation> = {
           character: "Character",
           ui: "UI & special",
           icons: "Icons",
+          meta: "Meta"
         },
       },
       animationShowroom: {
@@ -587,6 +590,7 @@ export const translations: Record<Language, Translation> = {
           character: "Character",
           ui: "User interface",
           icons: "Icons",
+          meta: "Meta"
         },
         playLabel: "Play animation",
         previousLabel: "Previous animation",

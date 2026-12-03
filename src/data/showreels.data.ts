@@ -67,4 +67,36 @@ export const showreels: MediaItem[] = [
     duration: "00:14",
     year: 2026,
   },
+  {
+    id: "meta-01",
+    title: {
+      ru: "Мета-анимации — после обновления",
+      en: "Meta Rooms — After Renovation"
+    },
+    description: {
+      ru: "Анимация обновлённых игровых локаций и интерактивных объектов окружения. Органические и механические движения, атмосферные эффекты, выразительные Action-анимации и циклические Idle в Spine.",
+      en: "Animation of renovated game environments and interactive objects. Organic and mechanical motion, atmospheric effects, expressive action animations, and idle loops created in Spine."
+    },
+    category: "meta",
+    previewVideo: `${BASE}videos/showreel/showreel_meta_after_final_1080p60.mp4`,
+    video: `${BASE}videos/showreel/showreel_meta_after_final_1080p60.mp4`,
+    duration: "00:14",
+    year: 2026,
+  },
+  {
+    id: "meta-02",
+    title: {
+      ru: "Мета-анимации — до обновления",
+      en: "Meta Rooms — Before Renovation"
+    },
+    description: {
+  ru: "Комплексная анимация интерактивного окружения мета-комнат. Очистка и восстановление объектов, сложные деформации, трансформации и специальные визуальные эффекты в Spine.",
+  en: "Complex animation of interactive meta-room environments. Object cleaning and restoration, advanced deformations, transformations, and special visual effects created in Spine."
+    },
+    category: "meta",
+    previewVideo: `${BASE}videos/showreel/showreel_meta_before_final_1080p60.mp4`,
+    video: `${BASE}videos/showreel/showreel_meta_before_final_1080p60.mp4`,
+    duration: "00:14",
+    year: 2026,
+  },
 ];

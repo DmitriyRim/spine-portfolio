@@ -14,6 +14,7 @@ const filters = [
   "character",
   "ui",
   "icons",
+  "meta"
 ] as const;
 
 type Filter = (typeof filters)[number];
