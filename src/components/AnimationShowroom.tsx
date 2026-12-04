@@ -51,12 +51,12 @@ function ThumbPreview({ item }: { item: MediaItem }) {
     <video
       ref={videoRef}
       className="animation-showroom__thumb-video"
-      src={item.video}
+      src={item.previewVideo ?? item.video}
       poster={item.poster}
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       aria-hidden="true"
       onError={() => setFailed(true)}
     />
@@ -171,7 +171,7 @@ export default function AnimationShowroom() {
                   poster={activeItem.poster}
                   controls
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   aria-label={activeItem.title[language]}
                   onPlay={() => setPlaying(true)}
                   onPause={() => setPlaying(false)}

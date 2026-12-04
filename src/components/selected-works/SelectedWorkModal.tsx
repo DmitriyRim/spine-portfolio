@@ -36,9 +36,8 @@ export function SelectedWorkModal({
     };
   }, [item, onClose, onNavigate]);
   useEffect(() => {
-    if (!item || !videoRef.current) return;
+    if (!item) return;
     setPlaying(false);
-    videoRef.current.load();
   }, [item]);
   if (!item) return null;
   const mediaFailed = failedId === item.id;
@@ -72,7 +71,7 @@ export function SelectedWorkModal({
             poster={item.poster}
             controls
             playsInline
-            preload="metadata"
+            preload="none"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             onEnded={() => setPlaying(false)}

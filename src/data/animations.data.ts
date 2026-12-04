@@ -13,7 +13,8 @@ export const animationItems: MediaItem[] = [
       en: "A living garden scene with layered environmental motion.",
     },
     project: { ru: "Зачарованный сад", en: "Enchanted Garden" },
-    video: `${BASE}videos/works/garden-magic.webm`,
+    previewVideo: `${BASE}videos/works/garden-magic-preview.mp4`,
+    video: `${BASE}videos/works/garden-magic-full.mp4`,
     poster: `${BASE}videos/works/garden-magic.webp`,
   },
   {
