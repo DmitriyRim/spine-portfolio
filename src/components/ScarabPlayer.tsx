@@ -45,7 +45,8 @@ export default function ScarabPlayer() {
       skeleton: asset + ".json",
       atlas: asset + ".atlas",
       animation: idle,
-      viewport: { x: -460, y: -486, width: 1016, height: 961 },
+      // Include the spread wings and the highest point of the takeoff.
+      viewport: { x: -660, y: -508, width: 1282, height: 1295 },
       alpha: true,
       backgroundColor: "#00000000",
       preserveDrawingBuffer: false,
