@@ -64,6 +64,26 @@
   min-width: 0;
 }
 
+.scarab-player {
+  position: relative;
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+  margin: 16px auto 0;
+}
+
+.scarab-player__stage,
+.scarab-player__trigger {
+  position: absolute;
+  inset: 0;
+}
+
+.scarab-player__trigger {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .animation-showroom__player {
   position: relative;
   display: grid;

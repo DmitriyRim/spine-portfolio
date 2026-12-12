@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../i18n/useLanguage";
 import leafMark from "../assets/generated/leaf-heading-marker.webp";
 import { animationItems } from "../data/animations.data";
 import type { MediaItem } from "../data/media";
 import { ShowcaseHeading } from "./ShowcaseHeading";
 import "./animation-showroom.css";
+
+const ScarabPlayer = lazy(() => import("./ScarabPlayer"));
 
 const filters = [
   "all",
@@ -160,6 +162,9 @@ export default function AnimationShowroom() {
               </button>
             ))}
           </div>
+          <Suspense fallback={null}>
+            <ScarabPlayer />
+          </Suspense>
         </div>
 
         <div className="animation-showroom__main">
