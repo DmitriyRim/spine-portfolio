@@ -151,6 +151,7 @@
   gap: 8px;
   min-width: 0;
   overflow-x: auto;
+  scroll-behavior: smooth;
   scrollbar-width: none;
   padding-top: 5px;
 }

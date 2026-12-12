@@ -78,7 +78,7 @@ export interface Translation {
       videoUnsupported: string;
     };
     cta: {
-      eyebrow: string
+      eyebrow: string;
       title: string;
       description: string;
       button: string;
@@ -173,7 +173,7 @@ export interface Translation {
     tagline: string;
     back: string;
     navigationTitle: string;
-    contactTitle: string
+    contactTitle: string;
   };
   notFound: {
     eyebrow: string;
@@ -256,7 +256,7 @@ export const translations: Record<Language, Translation> = {
           character: "Персонаж",
           ui: "UI и эффекты",
           icons: "Иконки",
-          meta: "Мета"
+          meta: "Мета",
         },
       },
       animationShowroom: {
@@ -273,7 +273,7 @@ export const translations: Record<Language, Translation> = {
           character: "Персонаж",
           ui: "Интерфейс",
           icons: "Иконки",
-          meta: "Мета"
+          meta: "Мета",
         },
         playLabel: "Воспроизвести анимацию",
         previousLabel: "Предыдущая анимация",
@@ -284,7 +284,7 @@ export const translations: Record<Language, Translation> = {
         title: "Создадим что-то живое?",
         description: "Открыт(а) к интересным проектам и сотрудничеству.",
         button: "Связаться",
-        eyebrow: 'СОТРУДНИЧЕСТВО И НОВЫЕ ПРОЕКТЫ'
+        eyebrow: "СОТРУДНИЧЕСТВО И НОВЫЕ ПРОЕКТЫ",
       },
     },
     about: {
@@ -490,8 +490,8 @@ export const translations: Record<Language, Translation> = {
       copyright: "© 2026 Наталия Крайнова",
       tagline: "Spine 2D Animator · Portfolio",
       back: "← Вернуться к работам",
-      navigationTitle: 'Навигация',
-      contactTitle: 'Контакты',
+      navigationTitle: "Навигация",
+      contactTitle: "Контакты",
     },
     notFound: {
       eyebrow: "404",
@@ -573,7 +573,7 @@ export const translations: Record<Language, Translation> = {
           character: "Character",
           ui: "UI & special",
           icons: "Icons",
-          meta: "Meta"
+          meta: "Meta",
         },
       },
       animationShowroom: {
@@ -590,7 +590,7 @@ export const translations: Record<Language, Translation> = {
           character: "Character",
           ui: "User interface",
           icons: "Icons",
-          meta: "Meta"
+          meta: "Meta",
         },
         playLabel: "Play animation",
         previousLabel: "Previous animation",
@@ -601,7 +601,7 @@ export const translations: Record<Language, Translation> = {
         title: "Shall we create something alive?",
         description: "Open to interesting projects and collaborations.",
         button: "Get in touch",
-        eyebrow: "LET'S COLLABORATE"
+        eyebrow: "LET'S COLLABORATE",
       },
     },
     about: {
@@ -804,8 +804,8 @@ export const translations: Record<Language, Translation> = {
       copyright: "© 2026 Natalia Krainova",
       tagline: "Spine 2D Animator · Portfolio",
       back: "← Back to works",
-      navigationTitle: 'Explore',
-  contactTitle: 'Connect',
+      navigationTitle: "Explore",
+      contactTitle: "Connect",
     },
     notFound: {
       eyebrow: "404",

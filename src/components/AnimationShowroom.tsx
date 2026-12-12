@@ -3,6 +3,7 @@ import { useLanguage } from "../i18n/useLanguage";
 import leafMark from "../assets/generated/leaf-heading-marker.webp";
 import { animationItems } from "../data/animations.data";
 import type { MediaItem } from "../data/media";
+import { ShowcaseHeading } from "./ShowcaseHeading";
 import "./animation-showroom.css";
 
 const filters = [
@@ -14,7 +15,7 @@ const filters = [
   "character",
   "ui",
   "icons",
-  "meta"
+  "meta",
 ] as const;
 
 type Filter = (typeof filters)[number];
@@ -67,10 +68,12 @@ export default function AnimationShowroom() {
   const { language, t } = useLanguage();
   const copy = t.home.animationShowroom;
   const [activeFilter, setActiveFilter] = useState<Filter>("all");
-  const [activeId, setActiveId] = useState(animationItems[0]?.id ?? "");
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const [failedId, setFailedId] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const activeThumbRef = useRef<HTMLButtonElement>(null);
 
   const visibleItems = useMemo(
     () =>
@@ -84,18 +87,35 @@ export default function AnimationShowroom() {
     visibleItems.find((item) => item.id === activeId) ?? visibleItems[0];
   const mediaFailed = !!activeItem && failedId === activeItem.id;
 
+  useEffect(() => {
+    const track = trackRef.current;
+    const thumb = activeThumbRef.current;
+    if (!track || !thumb) return;
+
+    const centerSelection = () => {
+      const offset =
+        thumb.getBoundingClientRect().left - track.getBoundingClientRect().left;
+      track.scrollTo({
+        left:
+          track.scrollLeft +
+          offset -
+          (track.clientWidth - thumb.offsetWidth) / 2,
+      });
+    };
+
+    const observer = new ResizeObserver(centerSelection);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [activeItem, activeFilter]);
+
   const selectItem = (item: MediaItem) => {
     setActiveId(item.id);
     setPlaying(false);
   };
 
   const selectFilter = (filter: Filter) => {
-    const nextItems =
-      filter === "all"
-        ? animationItems
-        : animationItems.filter((item) => item.category === filter);
     setActiveFilter(filter);
-    setActiveId(nextItems[0]?.id ?? "");
+    setActiveId(null);
     setPlaying(false);
   };
 
@@ -117,15 +137,11 @@ export default function AnimationShowroom() {
     >
       <div className="animation-showroom__layout">
         <div className="animation-showroom__aside">
-          <div className="showcase-head">
-            <img className="showcase-leaf" src={leafMark} alt="" />
-            <div>
-              <h2 className="showcase-title" id="showroom-title">
-                {copy.title}
-              </h2>
-              <p className="showcase-subtitle">{copy.description}</p>
-            </div>
-          </div>
+          <ShowcaseHeading
+            titleId="showroom-title"
+            title={copy.title}
+            description={copy.description}
+          />
 
           <div
             className="filters animation-showroom__filters"
@@ -215,10 +231,13 @@ export default function AnimationShowroom() {
                 >
                   ←
                 </button>
-                <div className="animation-showroom__thumbs">
+                <div className="animation-showroom__thumbs" ref={trackRef}>
                   {visibleItems.map((item) => (
                     <button
                       key={item.id}
+                      ref={
+                        item.id === activeItem.id ? activeThumbRef : undefined
+                      }
                       type="button"
                       className={
                         item.id === activeItem.id

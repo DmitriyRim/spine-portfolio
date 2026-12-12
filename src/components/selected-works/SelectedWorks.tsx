@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { useLanguage } from "../../i18n/useLanguage";
-import leafMark from "../../assets/generated/leaf-heading-marker.webp";
+import { ShowcaseHeading } from "../ShowcaseHeading";
 import { SelectedWorkCard } from "./SelectedWorkCard";
 import { SelectedWorkModal } from "./SelectedWorkModal";
 import { showreels } from "../../data/showreels.data";
@@ -27,13 +27,7 @@ export default function SelectedWorks() {
   return (
     <section className="section selected-works" id="selected-works">
       <div className="selected-works__head">
-        <div className="showcase-head">
-          <img className="showcase-leaf" src={leafMark} alt="" />
-          <div>
-            <h2 className="showcase-title">{copy.title}</h2>
-            <p className="showcase-subtitle">{copy.description}</p>
-          </div>
-        </div>
+        <ShowcaseHeading title={copy.title} description={copy.description} />
         <a className="showcase-link" href="#animation-showroom">
           {copy.viewAll} <span aria-hidden="true">↗</span>
         </a>

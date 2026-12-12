@@ -1,8 +1,8 @@
-import { Link, useLocation } from 'react-router-dom'
-import { site } from '../data/portfolio'
-import { useLanguage } from '../i18n/useLanguage'
-import leafMark from '../assets/generated/leaf-heading-marker.webp'
-import './Footer.css'
+import { Link, useLocation } from "react-router-dom";
+import { site } from "../data/portfolio";
+import { useLanguage } from "../i18n/useLanguage";
+import leafMark from "../assets/generated/leaf-heading-marker.webp";
+import "./Footer.css";
 
 function MailIcon() {
   return (
@@ -10,7 +10,7 @@ function MailIcon() {
       <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
       <path d="m4.5 7 7.5 6 7.5-6" />
     </svg>
-  )
+  );
 }
 
 function ExternalArrow() {
@@ -18,30 +18,29 @@ function ExternalArrow() {
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
       <path d="M3.5 12.5 12 4m-6.5 0H12v6.5" />
     </svg>
-  )
+  );
 }
 
 function isConfiguredProfile(url: string, root: string) {
-  return Boolean(url) && url.replace(/\/$/, '') !== root
+  return Boolean(url) && url.replace(/\/$/, "") !== root;
 }
 
 export function Footer() {
-  const { t } = useLanguage()
-  const { pathname } = useLocation()
-  const normalizedPath = pathname.replace(/\/+$/, '') || '/'
-  const isAboutPage = normalizedPath.endsWith('/about')
+  const { t } = useLanguage();
+  const { pathname } = useLocation();
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+  const isAboutPage = normalizedPath.endsWith("/about");
 
   const socialLinks = [
     {
-      id: 'linkedin',
-      label: 'LinkedIn',
-      mark: 'in',
+      id: "linkedin",
+      label: "LinkedIn",
+      mark: "in",
       href: site.linkedin,
-      root: 'https://www.linkedin.com',
-    }
-  ].filter((item) => isConfiguredProfile(item.href, item.root))
-  console.log(socialLinks)
-  const hasConfiguredEmail = site.email && !site.email.endsWith('@example.com')
+      root: "https://www.linkedin.com",
+    },
+  ].filter((item) => isConfiguredProfile(item.href, item.root));
+  const hasConfiguredEmail = site.email && !site.email.endsWith("@example.com");
 
   return (
     <footer className="site-footer">
@@ -53,7 +52,11 @@ export function Footer() {
       <div className="site-footer__inner">
         <div className="site-footer__main">
           <div className="site-footer__brand">
-            <Link className="site-footer__brand-mark" to="/" aria-label={t.brand.name}>
+            <Link
+              className="site-footer__brand-mark"
+              to="/"
+              aria-label={t.brand.name}
+            >
               <img src={leafMark} alt="" />
             </Link>
             <div className="site-footer__brand-copy">
@@ -61,17 +64,22 @@ export function Footer() {
                 {t.brand.name}
               </Link>
               <p className="site-footer__role">{t.about.hero.subtitle}</p>
-              <p className="site-footer__description">{t.home.hero.description}</p>
+              <p className="site-footer__description">
+                {t.home.hero.description}
+              </p>
             </div>
           </div>
 
-          <nav className="site-footer__navigation" aria-label={t.header.navigationLabel}>
+          <nav
+            className="site-footer__navigation"
+            aria-label={t.header.navigationLabel}
+          >
             <h2>{t.footer.navigationTitle}</h2>
-            <Link to="/" aria-current={!isAboutPage ? 'page' : undefined}>
+            <Link to="/" aria-current={!isAboutPage ? "page" : undefined}>
               {t.nav.portfolio}
               <ExternalArrow />
             </Link>
-            <Link to="/about" aria-current={isAboutPage ? 'page' : undefined}>
+            <Link to="/about" aria-current={isAboutPage ? "page" : undefined}>
               {t.nav.about}
               <ExternalArrow />
             </Link>
@@ -87,7 +95,11 @@ export function Footer() {
             ) : null}
 
             {socialLinks.length > 0 ? (
-              <div className="site-footer__socials" role="group" aria-label={t.footer.contactTitle}>
+              <div
+                className="site-footer__socials"
+                role="group"
+                aria-label={t.footer.contactTitle}
+              >
                 {socialLinks.map((item) => (
                   <a
                     className={`site-footer__social site-footer__social--${item.id}`}
@@ -115,5 +127,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }

@@ -58,11 +58,11 @@ export const showreels: MediaItem[] = [
     id: "ui-01",
     title: {
       ru: "UI и специальные анимации",
-      en: "UI & Special Animations"
+      en: "UI & Special Animations",
     },
     description: {
       ru: "Анимация игровых интерфейсов, персонажей и наградных механик. Выразительные Action-анимации, циклические Idle, сложные трансформации и специальные визуальные эффекты в Spine.",
-      en: "Animation of game interfaces, characters, and reward mechanics. Expressive action animations, idle loops, complex transformations, and special visual effects created in Spine."
+      en: "Animation of game interfaces, characters, and reward mechanics. Expressive action animations, idle loops, complex transformations, and special visual effects created in Spine.",
     },
     category: "ui",
     poster: `${BASE}videos/showreel/ui-01-poster.webp`,
@@ -75,11 +75,11 @@ export const showreels: MediaItem[] = [
     id: "meta-01",
     title: {
       ru: "Мета-анимации — после обновления",
-      en: "Meta Rooms — After Renovation"
+      en: "Meta Rooms — After Renovation",
     },
     description: {
       ru: "Анимация обновлённых игровых локаций и интерактивных объектов окружения. Органические и механические движения, атмосферные эффекты, выразительные Action-анимации и циклические Idle в Spine.",
-      en: "Animation of renovated game environments and interactive objects. Organic and mechanical motion, atmospheric effects, expressive action animations, and idle loops created in Spine."
+      en: "Animation of renovated game environments and interactive objects. Organic and mechanical motion, atmospheric effects, expressive action animations, and idle loops created in Spine.",
     },
     category: "meta",
     poster: `${BASE}videos/showreel/meta-01-poster.webp`,
@@ -92,11 +92,11 @@ export const showreels: MediaItem[] = [
     id: "meta-02",
     title: {
       ru: "Мета-анимации — до обновления",
-      en: "Meta Rooms — Before Renovation"
+      en: "Meta Rooms — Before Renovation",
     },
     description: {
-  ru: "Комплексная анимация интерактивного окружения мета-комнат. Очистка и восстановление объектов, сложные деформации, трансформации и специальные визуальные эффекты в Spine.",
-  en: "Complex animation of interactive meta-room environments. Object cleaning and restoration, advanced deformations, transformations, and special visual effects created in Spine."
+      ru: "Комплексная анимация интерактивного окружения мета-комнат. Очистка и восстановление объектов, сложные деформации, трансформации и специальные визуальные эффекты в Spine.",
+      en: "Complex animation of interactive meta-room environments. Object cleaning and restoration, advanced deformations, transformations, and special visual effects created in Spine.",
     },
     category: "meta",
     poster: `${BASE}videos/showreel/meta-02-poster.webp`,

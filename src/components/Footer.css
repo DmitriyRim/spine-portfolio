@@ -14,17 +14,21 @@
   z-index: -2;
   inset: 0;
   background-image:
-    linear-gradient(90deg,
+    linear-gradient(
+      90deg,
       rgba(9, 20, 17, 0.97) 0%,
       rgba(10, 22, 18, 0.92) 28%,
       rgba(10, 22, 18, 0.66) 49%,
       rgba(8, 17, 15, 0.18) 77%,
-      rgba(8, 17, 15, 0.24) 100%),
-    linear-gradient(180deg,
+      rgba(8, 17, 15, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
       rgba(17, 27, 26, 0.04) 0%,
       rgba(9, 16, 14, 0.08) 52%,
-      rgba(7, 13, 12, 0.62) 100%),
-    url('../assets/generated/footer-forest-ruins.webp');
+      rgba(7, 13, 12, 0.62) 100%
+    ),
+    url("../assets/generated/footer-forest-ruins.webp");
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: cover;
@@ -62,7 +66,7 @@
 .site-footer__top-divider::after {
   height: 1px;
   flex: 1;
-  content: '';
+  content: "";
   background: linear-gradient(90deg, transparent, rgba(205, 205, 151, 0.58));
 }
 
@@ -89,7 +93,10 @@
 
 .site-footer__main {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(125px, 0.62fr) minmax(205px, 0.95fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(125px, 0.62fr) minmax(
+      205px,
+      0.95fr
+    );
   gap: clamp(22px, 4vw, 60px);
   align-items: start;
   max-width: 920px;
@@ -110,7 +117,11 @@
   flex: none;
   place-items: center;
   border-radius: 18px;
-  background: radial-gradient(circle, rgba(157, 191, 107, 0.12), transparent 72%);
+  background: radial-gradient(
+    circle,
+    rgba(157, 191, 107, 0.12),
+    transparent 72%
+  );
 }
 
 .site-footer__brand-mark img {
@@ -183,7 +194,9 @@
   color: rgba(222, 226, 211, 0.78);
   font-size: 12px;
   line-height: 1.5;
-  transition: color 160ms ease, transform 160ms ease;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
 }
 
 .site-footer__navigation a svg {
@@ -194,11 +207,13 @@
   stroke-width: 1.35;
   opacity: 0;
   transform: translate(-3px, 3px);
-  transition: opacity 160ms ease, transform 160ms ease;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
 }
 
 .site-footer__navigation a:hover,
-.site-footer__navigation a[aria-current='page'] {
+.site-footer__navigation a[aria-current="page"] {
   color: var(--color-leaf);
 }
 
@@ -258,7 +273,11 @@
   color: rgba(241, 235, 217, 0.93);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   backdrop-filter: blur(6px);
-  transition: transform 170ms ease, border-color 170ms ease, background 170ms ease, color 170ms ease;
+  transition:
+    transform 170ms ease,
+    border-color 170ms ease,
+    background 170ms ease,
+    color 170ms ease;
 }
 
 .site-footer__social:hover {
@@ -318,7 +337,9 @@
   gap: 8px;
   color: rgba(211, 225, 164, 0.96);
   white-space: nowrap;
-  transition: color 170ms ease, gap 170ms ease;
+  transition:
+    color 170ms ease,
+    gap 170ms ease;
 }
 
 .site-footer__back:hover {
@@ -342,7 +363,10 @@
   }
 
   .site-footer__main {
-    grid-template-columns: minmax(0, 1.25fr) minmax(112px, 0.62fr) minmax(170px, 0.9fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(112px, 0.62fr) minmax(
+        170px,
+        0.9fr
+      );
     gap: 25px;
   }
 
@@ -365,18 +389,32 @@
 
   .site-footer__scene {
     background-image:
-      linear-gradient(90deg,
+      linear-gradient(
+        90deg,
         rgba(8, 18, 15, 0.97) 0%,
         rgba(8, 18, 15, 0.91) 42%,
-        rgba(8, 18, 15, 0.62) 100%),
-      linear-gradient(180deg,
+        rgba(8, 18, 15, 0.62) 100%
+      ),
+      linear-gradient(
+        180deg,
         rgba(17, 27, 26, 0.02) 0%,
-        rgba(7, 13, 12, 0.5) 100%),
-      url('../assets/generated/footer-forest-ruins.webp');
+        rgba(7, 13, 12, 0.5) 100%
+      ),
+      url("../assets/generated/footer-forest-ruins.webp");
     background-position: 68% bottom;
     background-size: auto 100%;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.18) 44px, #000 145px);
-    mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.18) 44px, #000 145px);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      rgba(0, 0, 0, 0.18) 44px,
+      #000 145px
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      rgba(0, 0, 0, 0.18) 44px,
+      #000 145px
+    );
   }
 
   .site-footer__top-divider {
