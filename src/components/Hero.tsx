@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import portfolioHero from "../assets/generated/hero-portfolio.webp";
-import aboutHero from "../assets/generated/hero-about.webp";
+import aboutHero from "../assets/generated/hero-about-workshop.webp";
 import { Header } from "./Header";
 import "./Hero.css";
 
@@ -38,7 +38,11 @@ export function Hero({
           <div className="eyebrow hero-eyebrow">{eyebrow}</div>
           <h1>{title}</h1>
           {subtitle ? <p className="hero-subtitle">{subtitle}</p> : null}
-          <p className="hero-description">{description}</p>
+          {description.split("\n").map((paragraph) => (
+            <p className="hero-description" key={paragraph}>
+              {paragraph}
+            </p>
+          ))}
           {children && <div className="actions">{children}</div>}
         </div>
       </div>

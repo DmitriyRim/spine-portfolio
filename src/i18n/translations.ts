@@ -300,7 +300,7 @@ export const translations: Record<Language, Translation> = {
         title: "Наталия Крайнова",
         subtitle: "SENIOR 2D SPINE ANIMATOR / ANIMATION TEAM LEAD",
         description:
-          "Senior 2D Spine Animator с коммерческим опытом с 2022 года. Опыт управления командой GUI-аниматоров, организации производственных процессов и разработки анимационных пайплайнов. Руководство командой из 5 специалистов, координация производства на 3 проектах одновременно. Практический опыт создания анимаций, технической подготовки и контроля качества игровых ассетов. Прямое взаимодействие с программистами и смежными отделами.",
+          "Senior 2D Spine Animator с коммерческим опытом с 2022 года. Опыт управления командой GUI-аниматоров, организации производственных процессов и разработки анимационных пайплайнов. Руководство командой из 5 специалистов, координация производства на 3 проектах одновременно.\nПрактический опыт создания анимаций, технической подготовки и контроля качества игровых ассетов. Прямое взаимодействие с программистами и смежными отделами.",
         action: "Обсудить проект",
       },
       skills: {
@@ -621,7 +621,7 @@ export const translations: Record<Language, Translation> = {
         title: "Natalia Krainova",
         subtitle: "SENIOR 2D SPINE ANIMATOR / ANIMATION TEAM LEAD",
         description:
-          "Senior 2D Spine Animator with commercial experience since 2022. Experience in managing a team of GUI animators, organizing production processes, and developing animation pipelines. Leadership of a team of 5 specialists, coordination of production for 3 projects simultaneously. Practical experience in creating animations, technical preparation, and quality control of game assets. Direct interaction with programmers and related departments.",
+          "Senior 2D Spine Animator with commercial experience since 2022. Experience in managing a team of GUI animators, organizing production processes, and developing animation pipelines. Leadership of a team of 5 specialists, coordination of production for 3 projects simultaneously.\nPractical experience in creating animations, technical preparation, and quality control of game assets. Direct interaction with programmers and related departments.",
         action: "Discuss a project",
       },
       skills: {
