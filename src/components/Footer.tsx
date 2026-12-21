@@ -1,4 +1,3 @@
-import { Icon } from "./Icon";
 import { Link, useLocation } from "react-router-dom";
 import { site } from "../data/portfolio";
 import { useLanguage } from "../i18n/useLanguage";
@@ -10,6 +9,14 @@ function MailIcon() {
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
       <path d="m4.5 7 7.5 6 7.5-6" />
+    </svg>
+  );
+}
+
+function ExternalArrow() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="M3.5 12.5 12 4m-6.5 0H12v6.5" />
     </svg>
   );
 }
@@ -63,14 +70,14 @@ export function Footer() {
               aria-current={normalizedPath === "/" ? "page" : undefined}
             >
               {t.nav.portfolio}
-              <Icon name="diagonal" size={14} />
+              <ExternalArrow />
             </Link>
             <Link
               to="/about"
               aria-current={normalizedPath === "/about" ? "page" : undefined}
             >
               {t.nav.about}
-              <Icon name="diagonal" size={14} />
+              <ExternalArrow />
             </Link>
           </nav>
 
@@ -91,7 +98,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  LinkedIn <Icon name="diagonal" size={14} />
+                  LinkedIn <ExternalArrow />
                 </a>
               )}
             </div>
@@ -102,7 +109,6 @@ export function Footer() {
           <span className="site-footer__copyright">{t.footer.copyright}</span>
           <span className="site-footer__tagline">{t.footer.tagline}</span>
           <Link className="site-footer__back" to="/#selected-works">
-            <Icon name="left" size={14} />
             {t.footer.back}
           </Link>
         </div>

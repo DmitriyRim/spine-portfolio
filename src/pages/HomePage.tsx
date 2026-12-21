@@ -1,4 +1,3 @@
-import { Icon } from "../components/Icon";
 import { Link } from "react-router-dom";
 import { Hero } from "../components/Hero";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -24,7 +23,7 @@ export default function HomePage() {
         description={t.home.hero.description}
       >
         <a className="btn" href="#selected-works">
-          {t.home.hero.primaryAction} <Icon name="diagonal" size={14} />
+          {t.home.hero.primaryAction} <span aria-hidden="true">↗</span>
         </a>
         <Link className="btn secondary" to="/about">
           {t.home.hero.secondaryAction}

@@ -1,23 +1,19 @@
-import { Icon, type IconName } from "./Icon";
+import leafMark from "../assets/generated/leaf-heading-marker.webp";
 
 interface ShowcaseHeadingProps {
   title: string;
-  icon: IconName;
   description: string;
   titleId?: string;
 }
 
 export function ShowcaseHeading({
   title,
-  icon,
   description,
   titleId,
 }: ShowcaseHeadingProps) {
   return (
     <div className="showcase-head">
-      <span className="showcase-icon">
-        <Icon name={icon} size={38} />
-      </span>
+      <img className="showcase-leaf" src={leafMark} alt="" />
       <div>
         <h2 className="showcase-title" id={titleId}>
           {title}

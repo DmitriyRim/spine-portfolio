@@ -1,4 +1,3 @@
-import { Icon } from "./Icon";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../i18n/useLanguage";
 import { WorkVideo } from "./WorkVideo";
@@ -100,7 +99,6 @@ export default function AnimationShowroom() {
       <div className="animation-showroom__layout">
         <div className="animation-showroom__aside">
           <ShowcaseHeading
-            icon="reel"
             titleId="showroom-title"
             title={copy.title}
             description={copy.description}
@@ -160,7 +158,7 @@ export default function AnimationShowroom() {
                   onClick={() => step(-1)}
                   aria-label={copy.previousLabel}
                 >
-                  <Icon name="left" />
+                  ←
                 </button>
                 <div className="animation-showroom__thumbs" ref={trackRef}>
                   {visibleItems.map((item) => (
@@ -208,7 +206,7 @@ export default function AnimationShowroom() {
                   onClick={() => step(1)}
                   aria-label={copy.nextLabel}
                 >
-                  <Icon name="right" />
+                  →
                 </button>
               </div>
             </>
