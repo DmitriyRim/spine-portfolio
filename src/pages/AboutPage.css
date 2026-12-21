@@ -336,7 +336,7 @@
 }
 
 .timeline-topline h4::before,
-.timeline-item:not(:last-child) .timeline-topline h4::after {
+.timeline-topline h4::after {
   position: absolute;
   left: calc(-1 * var(--timeline-indent) - (var(--marker-size) - 1px) / 2);
   width: var(--marker-size);
@@ -353,11 +353,16 @@
     padding-box;
 }
 
-.timeline-item:not(:last-child) .timeline-topline h4::after {
+.timeline-topline h4::after {
   top: calc(0.5lh + var(--marker-size) / 2);
-  height: calc(100% + var(--timeline-gap) - var(--marker-size));
+  bottom: 0;
   background: linear-gradient(rgba(197, 216, 154, 0.4) 0 100%) center / 1px 100%
     no-repeat;
+}
+
+.timeline-item:not(:last-child) .timeline-topline h4::after {
+  height: calc(100% + var(--timeline-gap) - var(--marker-size));
+  bottom: auto;
 }
 
 .timeline-topline {
