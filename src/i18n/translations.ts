@@ -4,6 +4,7 @@ export type Language = "ru" | "en";
 
 export interface Translation {
   meta: {
+    description: string;
     home: string;
     about: string;
     notFound: string;
@@ -186,6 +187,8 @@ export interface Translation {
 export const translations: Record<Language, Translation> = {
   ru: {
     meta: {
+      description:
+        "Портфолио Наталии Крайновой — игровая анимация в Spine 2D, анимация интерфейсов и визуальные эффекты.",
       home: "Наталия Крайнова — Spine 2D Animator",
       about: "Обо мне — Наталия Крайнова",
       notFound: "Страница не найдена — Наталия Крайнова",
@@ -251,7 +254,7 @@ export const translations: Record<Language, Translation> = {
         categories: {
           environment: "Окружение",
           objects: "Объекты",
-          gameplay: "Игровые события",
+          gameplay: "Игровые механики",
           events: "События",
           character: "Персонаж",
           ui: "UI и эффекты",
@@ -268,7 +271,7 @@ export const translations: Record<Language, Translation> = {
           all: "Все",
           environment: "Окружение",
           objects: "Объекты",
-          gameplay: "Игровые события",
+          gameplay: "Игровые механики",
           events: "События",
           character: "Персонаж",
           ui: "Интерфейс",
@@ -503,6 +506,8 @@ export const translations: Record<Language, Translation> = {
   },
   en: {
     meta: {
+      description:
+        "Natalia Krainova’s portfolio of Spine 2D game animation, UI animation and visual effects.",
       home: "Natalia Krainova — Spine 2D Animator",
       about: "About — Natalia Krainova",
       notFound: "Page not found — Natalia Krainova",
@@ -568,7 +573,7 @@ export const translations: Record<Language, Translation> = {
         categories: {
           environment: "Environment",
           objects: "Objects",
-          gameplay: "Game events",
+          gameplay: "Gameplay",
           events: "Events",
           character: "Character",
           ui: "UI & special",
@@ -585,7 +590,7 @@ export const translations: Record<Language, Translation> = {
           all: "All",
           environment: "Environment",
           objects: "Objects",
-          gameplay: "Game events",
+          gameplay: "Gameplay",
           events: "Events",
           character: "Character",
           ui: "User interface",
@@ -607,7 +612,7 @@ export const translations: Record<Language, Translation> = {
     about: {
       hero: {
         eyebrow: "A little about me",
-        title: "The witch is spiteful.",
+        title: "Natalia Krainova",
         subtitle: "SENIOR 2D SPINE ANIMATOR / ANIMATION TEAM LEAD",
         description:
           "Senior 2D Spine Animator with commercial experience since 2022. Experience in managing a team of GUI animators, organizing production processes, and developing animation pipelines. Leadership of a team of 5 specialists, coordination of production for 3 projects simultaneously. Practical experience in creating animations, technical preparation, and quality control of game assets. Direct interaction with programmers and related departments.",

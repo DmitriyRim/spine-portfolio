@@ -39,7 +39,7 @@ export function Hero({
           <h1>{title}</h1>
           {subtitle ? <p className="hero-subtitle">{subtitle}</p> : null}
           <p className="hero-description">{description}</p>
-          <div className="actions">{children}</div>
+          {children && <div className="actions">{children}</div>}
         </div>
       </div>
       <div className="hero-bottom-fade" aria-hidden="true" />

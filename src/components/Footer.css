@@ -515,3 +515,7 @@
     transition: none;
   }
 }
+
+.site-footer__main--compact {
+  grid-template-columns: minmax(0, 1fr) auto;
+}

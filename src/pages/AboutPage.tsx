@@ -1,6 +1,6 @@
 import { Hero } from "../components/Hero";
 import { Panel } from "../components/Panel";
-import { contacts, processSteps, site } from "../data/portfolio";
+import { processSteps, site } from "../data/portfolio";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useLanguage } from "../i18n/useLanguage";
 import "./AboutPage.css";
@@ -8,8 +8,6 @@ import "./AboutPage.css";
 export default function AboutPage() {
   const { language, t } = useLanguage();
   useDocumentTitle(t.meta.about);
-
-  const recommendationUrl = `#`;
 
   return (
     <>
@@ -20,9 +18,11 @@ export default function AboutPage() {
         subtitle={t.about.hero.subtitle}
         description={t.about.hero.description}
       >
-        <a className="btn" href={`mailto:${site.email}`}>
-          {t.about.hero.action} <span aria-hidden="true">↗</span>
-        </a>
+        {site.email && (
+          <a className="btn" href={`mailto:${site.email}`}>
+            {t.about.hero.action} <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </Hero>
 
       <section className="section about-grid about-grid--skills">
@@ -241,20 +241,22 @@ export default function AboutPage() {
                 </span>
               </div>
 
-              <div className="recommendation-actions">
-                <a
-                  className="recommendation-link"
-                  // href={recommendationUrl}
-                  // target="_blank"
-                  // rel="noreferrer"
-                >
-                  {t.about.recommendation.action}
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <span className="recommendation-file-note">
-                  {t.about.recommendation.fileNote}
-                </span>
-              </div>
+              {site.recommendationUrl && (
+                <div className="recommendation-actions">
+                  <a
+                    className="recommendation-link"
+                    href={site.recommendationUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {t.about.recommendation.action}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <span className="recommendation-file-note">
+                    {t.about.recommendation.fileNote}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </Panel>
