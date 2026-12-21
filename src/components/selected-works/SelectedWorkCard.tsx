@@ -46,7 +46,9 @@ export function SelectedWorkCard({ item, category, onOpen, playLabel }: Props) {
               </span>
             )}
           </span>
-          <span className="selected-work-card__tag">{category}</span>
+          <span className="selected-work-card__tag">
+            <span>{category}</span>
+          </span>
         </span>
       </button>
     </article>

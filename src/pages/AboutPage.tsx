@@ -36,7 +36,7 @@ export default function AboutPage() {
               <div className="skill-category" key={category.id}>
                 <div className="skill-category-heading">
                   <span className="category-number">
-                    {String(index + 1).padStart(2, "0")}
+                    <span>{String(index + 1).padStart(2, "0")}</span>
                   </span>
 
                   <h3>{category.title}</h3>
@@ -46,9 +46,16 @@ export default function AboutPage() {
                   {category.items.map((item) => (
                     <span className="skill" key={item}>
                       <span className="skill-mark" aria-hidden="true">
-                        ✦
+                        <svg
+                          width="10"
+                          height="10"
+                          viewBox="0 0 10 10"
+                          fill="currentColor"
+                        >
+                          <path d="M5 0Q5.7 4.3 10 5Q5.7 5.7 5 10Q4.3 5.7 0 5Q4.3 4.3 5 0Z" />
+                        </svg>
                       </span>
-                      {item}
+                      <span>{item}</span>
                     </span>
                   ))}
                 </div>
@@ -275,7 +282,9 @@ export default function AboutPage() {
               key={step.id}
               title={step.description[language]}
             >
-              <span className="process-line-number">{step.number}</span>
+              <span className="process-line-number">
+                <span>{step.number}</span>
+              </span>
               <span className="process-line-title">{step.title[language]}</span>
             </li>
           ))}
