@@ -1,0 +1,5 @@
+dist/
+public/spine/
+media-source/
+test-results/
+playwright-report/

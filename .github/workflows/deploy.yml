@@ -30,11 +30,16 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Set Vite base path for this repository
         shell: bash
         run: echo "VITE_BASE_PATH=/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
+
+      - name: Check formatting and lint
+        run: |
+          npm run prettier:check
+          npm run lint
 
       - name: Build site
         run: npm run build
@@ -42,9 +47,14 @@ jobs:
       - name: Verify build output and add SPA fallback
         run: |
           test -f dist/index.html
+          mkdir -p dist/about
+          cp dist/index.html dist/about/index.html
           cp dist/index.html dist/404.html
           echo "Build output is ready:"
           find dist -maxdepth 2 -type f | sort | head -80
+
+      - name: Test production build in Chrome
+        run: npm run test:e2e
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
