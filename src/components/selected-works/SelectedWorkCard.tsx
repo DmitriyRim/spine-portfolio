@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { VideoPreview } from "../VideoPreview";
 import { useLanguage } from "../../i18n/useLanguage";
 import leafMark from "../../assets/generated/leaf-heading-marker.webp";
 import type { MediaItem } from "../../data/media";
@@ -12,37 +12,12 @@ interface Props {
 
 export function SelectedWorkCard({ item, category, onOpen, playLabel }: Props) {
   const { language } = useLanguage();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [visible, setVisible] = useState(false);
-  const previewSrc = item.previewVideo ?? item.video;
-
-  useEffect(() => {
-    const node = videoRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
-      { rootMargin: "100px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [previewSrc]);
-
-  useEffect(() => {
-    const node = videoRef.current;
-    if (!node) return;
-    if (visible) {
-      void node.play().catch(() => undefined);
-    } else {
-      node.pause();
-    }
-  }, [visible]);
-
   return (
     <article className="selected-work-card">
       <button
         className="selected-work-card__media"
         onClick={onOpen}
-        aria-label={`${playLabel}: ${item.title[language]}`}
+        aria-description={playLabel}
       >
         <span className="selected-work-card__fallback" aria-hidden="true">
           <img src={leafMark} alt="" loading="lazy" />
@@ -58,18 +33,7 @@ export function SelectedWorkCard({ item, category, onOpen, playLabel }: Props) {
             }}
           />
         )}
-        {previewSrc && (
-          <video
-            ref={videoRef}
-            src={previewSrc}
-            poster={item.poster}
-            muted
-            loop
-            playsInline
-            preload="none"
-            aria-hidden="true"
-          />
-        )}
+        {item.previewVideo && <VideoPreview src={item.previewVideo} />}
         <span className="selected-work-card__shade" aria-hidden="true" />
         <span className="selected-work-card__overlay">
           <span className="selected-work-card__text">

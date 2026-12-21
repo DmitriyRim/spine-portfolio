@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useLanguage } from "../../i18n/useLanguage";
-import leafMark from "../../assets/generated/leaf-heading-marker.webp";
+import { WorkVideo } from "../WorkVideo";
 import type { MediaItem } from "../../data/media";
 
 interface Props {
@@ -18,43 +18,57 @@ export function SelectedWorkModal({
 }: Props) {
   const { language, t } = useLanguage();
   const copy = t.home.selectedWorks;
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [failedId, setFailedId] = useState<string | null>(null);
-  useEffect(() => {
-    if (!item) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-      if (event.key === "ArrowLeft") onNavigate(-1);
-      if (event.key === "ArrowRight") onNavigate(1);
-    };
-    document.addEventListener("keydown", onKey);
+  const ref = useRef<HTMLDialogElement>(null);
+  const open = Boolean(item);
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    if (!open || !dialog) return;
+    const previousOverflow = document.body.style.overflow;
+    const trigger = document.activeElement;
+    dialog.showModal();
+    dialog.querySelector("button")?.focus();
     document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (trigger instanceof HTMLElement)
+        trigger.focus({ preventScroll: true });
     };
-  }, [item, onClose, onNavigate]);
-  useEffect(() => {
-    if (!item) return;
-    setPlaying(false);
-  }, [item]);
+  }, [open]);
   if (!item) return null;
-  const mediaFailed = failedId === item.id;
   return (
-    <div
+    <dialog
+      ref={ref}
       className="selected-work-modal"
-      role="presentation"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
+      aria-labelledby="selected-work-modal-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.target instanceof HTMLVideoElement) return;
+        if (event.key === "Tab") {
+          const buttons = event.currentTarget.querySelectorAll("button");
+          const first = buttons[0],
+            last = buttons[buttons.length - 1];
+          if (event.shiftKey && event.target === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && event.target === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          onNavigate(event.key === "ArrowLeft" ? -1 : 1);
+        }
       }}
     >
-      <section
-        className="selected-work-modal__dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="selected-work-modal-title"
-      >
+      <section className="selected-work-modal__dialog" tabIndex={-1}>
         <button
           className="selected-work-modal__close"
           onClick={onClose}
@@ -63,42 +77,7 @@ export function SelectedWorkModal({
           ×
         </button>
         <div className="selected-work-modal__video">
-          <video
-            ref={videoRef}
-            key={item.id}
-            className={mediaFailed ? "is-hidden" : undefined}
-            src={item.video}
-            poster={item.poster}
-            controls
-            playsInline
-            preload="none"
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            onEnded={() => setPlaying(false)}
-            onError={() => setFailedId(item.id)}
-          />
-          {mediaFailed && (
-            <div className="selected-work-modal__placeholder">
-              <img src={leafMark} alt="" />
-              <span className="selected-work-modal__placeholder-title">
-                {item.title[language]}
-              </span>
-              <span className="selected-work-modal__placeholder-meta">
-                {categoryLabel}
-              </span>
-            </div>
-          )}
-          {!playing && !mediaFailed && (
-            <button
-              className="player-play"
-              type="button"
-              onClick={() => {
-                const video = videoRef.current;
-                if (video) void video.play().catch(() => undefined);
-              }}
-              aria-label={copy.play}
-            />
-          )}
+          <WorkVideo key={item.id} item={item} />
         </div>
         <div className="selected-work-modal__info">
           <div>
@@ -119,6 +98,6 @@ export function SelectedWorkModal({
           {item.title[language]}
         </div>
       </section>
-    </div>
+    </dialog>
   );
 }

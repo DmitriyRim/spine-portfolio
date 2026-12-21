@@ -61,7 +61,7 @@ export default function ScarabPlayer() {
   }, []);
 
   return (
-    <div className="scarab-player">
+    <>
       <div className="scarab-player__stage" ref={host} />
       <button
         type="button"
@@ -81,6 +81,6 @@ export default function ScarabPlayer() {
           instance.addAnimation(idle, true, 0);
         }}
       />
-    </div>
+    </>
   );
 }

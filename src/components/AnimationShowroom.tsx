@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../i18n/useLanguage";
-import leafMark from "../assets/generated/leaf-heading-marker.webp";
+import { WorkVideo } from "./WorkVideo";
+import { VideoPreview } from "./VideoPreview";
+import { useMediaVisibility } from "../hooks/useMediaVisibility";
 import { animationItems } from "../data/animations.data";
 import type { MediaItem } from "../data/media";
 import { ShowcaseHeading } from "./ShowcaseHeading";
@@ -8,7 +10,7 @@ import "./animation-showroom.css";
 
 const ScarabPlayer = lazy(() => import("./ScarabPlayer"));
 
-const filters = [
+const filterOrder = [
   "all",
   "environment",
   "objects",
@@ -20,60 +22,20 @@ const filters = [
   "meta",
 ] as const;
 
-type Filter = (typeof filters)[number];
-
-function ThumbPreview({ item }: { item: MediaItem }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    const node = videoRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
-      { rootMargin: "100px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const node = videoRef.current;
-    if (!node) return;
-    if (visible) {
-      void node.play().catch(() => undefined);
-    } else {
-      node.pause();
-    }
-  }, [visible]);
-
-  if (failed) return null;
-
-  return (
-    <video
-      ref={videoRef}
-      className="animation-showroom__thumb-video"
-      src={item.previewVideo ?? item.video}
-      poster={item.poster}
-      muted
-      loop
-      playsInline
-      preload="none"
-      aria-hidden="true"
-      onError={() => setFailed(true)}
-    />
-  );
-}
+type Filter = (typeof filterOrder)[number];
+const filters = filterOrder.filter(
+  (category) =>
+    category === "all" ||
+    animationItems.some((item) => item.category === category),
+);
 
 export default function AnimationShowroom() {
   const { language, t } = useLanguage();
   const copy = t.home.animationShowroom;
   const [activeFilter, setActiveFilter] = useState<Filter>("all");
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [playing, setPlaying] = useState(false);
-  const [failedId, setFailedId] = useState<string | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const showScarab = useMediaVisibility(stage);
   const trackRef = useRef<HTMLDivElement>(null);
   const activeThumbRef = useRef<HTMLButtonElement>(null);
 
@@ -87,7 +49,6 @@ export default function AnimationShowroom() {
 
   const activeItem =
     visibleItems.find((item) => item.id === activeId) ?? visibleItems[0];
-  const mediaFailed = !!activeItem && failedId === activeItem.id;
 
   useEffect(() => {
     const track = trackRef.current;
@@ -112,13 +73,11 @@ export default function AnimationShowroom() {
 
   const selectItem = (item: MediaItem) => {
     setActiveId(item.id);
-    setPlaying(false);
   };
 
   const selectFilter = (filter: Filter) => {
     setActiveFilter(filter);
     setActiveId(null);
-    setPlaying(false);
   };
 
   const step = (direction: -1 | 1) => {
@@ -162,9 +121,13 @@ export default function AnimationShowroom() {
               </button>
             ))}
           </div>
-          <Suspense fallback={null}>
-            <ScarabPlayer />
-          </Suspense>
+          <div ref={stage} className="scarab-player">
+            {showScarab && (
+              <Suspense fallback={null}>
+                <ScarabPlayer />
+              </Suspense>
+            )}
+          </div>
         </div>
 
         <div className="animation-showroom__main">
@@ -180,56 +143,17 @@ export default function AnimationShowroom() {
                   }}
                   aria-hidden="true"
                 />
-                <video
+                <WorkVideo
                   key={activeItem.id}
-                  ref={videoRef}
-                  className={
-                    mediaFailed
-                      ? "animation-showroom__video is-hidden"
-                      : "animation-showroom__video"
-                  }
-                  src={activeItem.video}
-                  poster={activeItem.poster}
-                  controls
-                  playsInline
-                  preload="none"
-                  aria-label={activeItem.title[language]}
-                  onPlay={() => setPlaying(true)}
-                  onPause={() => setPlaying(false)}
-                  onEnded={() => setPlaying(false)}
-                  onError={() => setFailedId(activeItem.id)}
-                >
-                  {copy.videoUnsupported}
-                </video>
-                {mediaFailed && (
-                  <span className="animation-showroom__placeholder">
-                    <img src={leafMark} alt="" />
-                    <span className="animation-showroom__placeholder-title">
-                      {activeItem.title[language]}
-                    </span>
-                    {activeItem.project && (
-                      <span className="animation-showroom__placeholder-meta">
-                        {activeItem.project[language]}
-                      </span>
-                    )}
-                  </span>
-                )}
-                {!playing && !mediaFailed && (
-                  <button
-                    className="player-play"
-                    type="button"
-                    onClick={() => {
-                      const video = videoRef.current;
-                      if (video) void video.play().catch(() => undefined);
-                    }}
-                    aria-label={copy.playLabel}
-                  />
-                )}
+                  item={activeItem}
+                  className="animation-showroom__video"
+                />
               </div>
 
               <div className="animation-showroom__strip">
                 <button
                   className="animation-showroom__arrow"
+                  disabled={visibleItems.length < 2}
                   type="button"
                   onClick={() => step(-1)}
                   aria-label={copy.previousLabel}
@@ -266,12 +190,18 @@ export default function AnimationShowroom() {
                           }}
                         />
                       )}
-                      <ThumbPreview item={item} />
+                      {item.previewVideo && (
+                        <VideoPreview
+                          className="animation-showroom__thumb-video"
+                          src={item.previewVideo}
+                        />
+                      )}
                     </button>
                   ))}
                 </div>
                 <button
                   className="animation-showroom__arrow"
+                  disabled={visibleItems.length < 2}
                   type="button"
                   onClick={() => step(1)}
                   aria-label={copy.nextLabel}

@@ -19,6 +19,8 @@ export interface Translation {
   };
   a11y: {
     skip: string;
+    videoError: string;
+    retry: string;
   };
   header: {
     emailLabel: string;
@@ -203,6 +205,8 @@ export const translations: Record<Language, Translation> = {
     },
     a11y: {
       skip: "Перейти к содержимому",
+      videoError: "Не удалось загрузить видео.",
+      retry: "Повторить",
     },
     header: {
       emailLabel: "Написать на email",
@@ -522,6 +526,8 @@ export const translations: Record<Language, Translation> = {
     },
     a11y: {
       skip: "Skip to content",
+      videoError: "Video could not be loaded.",
+      retry: "Try again",
     },
     header: {
       emailLabel: "Send an email",
