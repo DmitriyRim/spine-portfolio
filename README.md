@@ -1,79 +1,46 @@
 # Spine 2D Animator Portfolio
 
-Обработанная версия исходной папки `src` из архива пользователя. Сохранены исходные маршруты, тексты и переключение RU/EN; визуальная система переработана под предоставленный fantasy forest UI-референс.
+[Live website](https://dmitriyrim.github.io/spine-portfolio/) · [Русская версия](README.ru.md)
 
-## Что изменено
+A bilingual portfolio for exploring Natalia Krainova’s Spine 2D animation work. Visitors can browse six featured reels, filter the animation gallery by category, or interact with a Spine character directly in the browser.
 
-- Общая шапка помещена поверх hero-сцены на обеих страницах.
-- Для Portfolio и About подключены разные сгенерированные фоновые изображения.
-- Вместо текстового символа логотипа подключён сгенерированный листовой знак.
-- Сохранён переключатель RU / EN с прежним сохранением выбора в `localStorage`.
-- Карточки работ, блок Animation Showroom, CTA и Footer приведены к общей тёмно-зелёной стилистике.
-- В About подключены сгенерированные иконки Spine, Unity, Photoshop и Aseprite; After Effects сохранён как типографическая плашка, поскольку отдельной иконки в исходном наборе не было.
-- Существующие проектные изображения и весь контент RU/EN сохранены.
-- Декоративный footer-divider использует сгенерированную графику.
+## Local development
 
-## Экспорты Spine
+Use Node.js 22.13+ on the 22.x line or Node.js 24, npm and Google Chrome for browser tests.
 
-Для витрины анимаций используйте `public/spine/showreel/<id>/`, для избранных работ — `public/spine/works/<id>/`. Например, экспорт Garden Magic можно положить в `public/spine/works/garden-magic/`.
-
-В папку работы копируйте весь комплект экспорта: скелет (`.json` или `.skel`), атлас (`.atlas`) и все его текстуры. Сохраняйте имена файлов и относительные пути, указанные в атласе.
-
-## Запуск
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Сборка:
+| Command                  | Purpose                                                                   |
+| ------------------------ | ------------------------------------------------------------------------- |
+| `npm run typecheck`      | Check application types with TypeScript in strict mode                    |
+| `npm run lint`           | Check TypeScript and React Hooks                                          |
+| `npm run prettier:check` | Check formatting without writing files                                    |
+| `npm run prettier`       | Format project files                                                      |
+| `npm run build`          | Type-check and build production assets in `dist/`                         |
+| `npm run preview`        | Serve the existing production build locally                               |
+| `npm run test:e2e`       | Start a preview server on port 4173 and test the existing build in Chrome |
 
-```bash
-npm run build
-```
+Run the build before the browser tests. Playwright checks language persistence, routing, filters, keyboard focus, playback of every gallery video and recovery when a media request returns HTML.
 
-## Важно перед публикацией
+## Application structure
 
-Файл `src/data/portfolio.ts` содержит демонстрационные контактные данные и примерные записи опыта. Перед публикацией замените `hello@example.com`, LinkedIn URL, имя и записи опыта на реальные данные. Изображения проектов сохранены из предоставленного архива.
+React 18, TypeScript, Vite, React Router 6 and CSS power the site. The shared layout handles route changes and section links. The language provider in `src/i18n/` reads the browser locale on first visit and saves the selected language locally.
 
-## Структура
+- `src/data/showreels.data.ts` supplies Selected Works and the gallery.
+- `src/data/animations.data.ts` extends the gallery with additional clips. Filters follow the available categories.
+- `src/data/portfolio.ts` holds process steps and optional email, LinkedIn and recommendation links. Missing values hide the corresponding actions.
 
-- `src/components` — общие компоненты интерфейса.
-- `src/pages` — страницы Portfolio и About.
-- `src/i18n` — переключение и словари RU/EN.
-- `src/data/portfolio.ts` — данные проектов, навыков, инструментов, опыта и контактов.
-- `src/assets/generated` — ранее созданная графика, используемая в интерфейсе.
+## Media and performance
 
-## Публикация на GitHub Pages
+Place clips, short previews and WebP posters in `public/videos/`. Use `import.meta.env.BASE_URL` for public asset paths. Add both language versions of each title and description, then update the gallery count in the tests.
 
-Проект подготовлен для GitHub Pages через GitHub Actions.
+The gallery and native modal dialog share a video player with a retry action. IntersectionObserver pauses offscreen media. Previews respect reduced motion and pause while the dialog is open.
 
-1. Создайте на GitHub **публичный пустой репозиторий** (например, `forest-portfolio`). Не добавляйте при создании README, LICENSE или `.gitignore`.
-2. Загрузите в корень репозитория содержимое этой папки — папки `src`, `.github`, `index.html`, `package.json`, `vite.config.ts` и остальные файлы проекта.
-3. В GitHub откройте **Settings → Pages** и в разделе **Build and deployment → Source** выберите **GitHub Actions**.
-4. Убедитесь, что основная ветка называется `main`, затем отправьте изменения в `main`.
-5. Откройте вкладку **Actions** и дождитесь успешного выполнения `Deploy portfolio to GitHub Pages`.
-6. Ссылка будет иметь вид `https://ВАШ-ЛОГИН.github.io/ИМЯ-РЕПОЗИТОРИЯ/`.
+The interactive scarab loads Spine Player 4.3 when its stage enters view. Keep its JSON, atlas and texture together under `public/spine/works/`. The component disposes of the player on unmount. Focus the scarab and press Enter or Space to trigger its animation.
 
-Workflow автоматически определяет имя репозитория и задаёт Vite правильный `base` path. В локальной разработке путь остаётся `/`.
+## GitHub Pages
 
-В workflow также создаётся `dist/404.html` из собранного `index.html`, чтобы маршруты React Router (`/` и `/about`) открывались при прямом переходе и обновлении страницы на GitHub Pages.
-
-### Загрузка через Git из терминала
-
-В терминале перейдите в корень распакованного проекта и выполните (замените URL на URL своего репозитория):
-
-```bash
-git init
-git add .
-git commit -m "Initial portfolio"
-git branch -M main
-git remote add origin https://github.com/ВАШ-ЛОГИН/ИМЯ-РЕПОЗИТОРИЯ.git
-git push -u origin main
-```
-
-После первой установки дальнейшая публикация автоматическая: `git add .`, `git commit -m "Update portfolio"`, `git push`.
-
-Если основная ветка репозитория называется не `main`, измените `branches: [main]` в `.github/workflows/deploy.yml` на фактическое имя ветки.
-
-Если позже подключите собственный домен, базовый путь нужно изменить на `/` в шаге `Set Vite base path for this repository`.
+The deployment workflow runs on pushes to `main` and manual dispatch. It sets `VITE_BASE_PATH` from the repository name, checks formatting and lint, builds the app and runs Playwright before uploading `dist/`. The build includes an About entry point and a 404 fallback in CI. To reproduce the hosted path locally, set `VITE_BASE_PATH=/spine-portfolio/` for both the build and test commands.
