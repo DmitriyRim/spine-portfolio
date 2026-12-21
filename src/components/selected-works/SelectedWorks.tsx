@@ -1,3 +1,4 @@
+import { Icon } from "../Icon";
 import { useCallback, useState } from "react";
 import { useLanguage } from "../../i18n/useLanguage";
 import { ShowcaseHeading } from "../ShowcaseHeading";
@@ -27,9 +28,13 @@ export default function SelectedWorks() {
   return (
     <section className="section selected-works" id="selected-works">
       <div className="selected-works__head">
-        <ShowcaseHeading title={copy.title} description={copy.description} />
+        <ShowcaseHeading
+          icon="gallery"
+          title={copy.title}
+          description={copy.description}
+        />
         <a className="showcase-link" href="#animation-showroom">
-          {copy.viewAll} <span aria-hidden="true">↗</span>
+          {copy.viewAll} <Icon name="diagonal" size={14} />
         </a>
       </div>
 

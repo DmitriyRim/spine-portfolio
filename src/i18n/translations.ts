@@ -99,7 +99,7 @@ export interface Translation {
       eyebrow: string;
       title: string;
       categories: {
-        id: string;
+        id: "animation" | "graphics" | "engines" | "production" | "ai";
         title: string;
         items: string[];
         note?: string;
@@ -108,7 +108,17 @@ export interface Translation {
     competencies: {
       eyebrow: string;
       title: string;
-      items: string[];
+      items: Record<
+        | "team"
+        | "workload"
+        | "mentoring"
+        | "production"
+        | "pipeline"
+        | "communication"
+        | "coordination"
+        | "quality",
+        string
+      >;
       languagesTitle: string;
       languages: {
         name: string;
@@ -358,16 +368,16 @@ export const translations: Record<Language, Translation> = {
         eyebrow: "Управление и коммуникация",
         title: "Управленческие компетенции",
 
-        items: [
-          "Руководство командой",
-          "Управление рабочей нагрузкой",
-          "Наставничество",
-          "Управление производством",
-          "Разработка производственных пайплайнов",
-          "Межфункциональная коммуникация",
-          "Техническая координация",
-          "Контроль качества",
-        ],
+        items: {
+          team: "Руководство командой",
+          workload: "Управление рабочей нагрузкой",
+          mentoring: "Наставничество",
+          production: "Управление производством",
+          pipeline: "Разработка производственных пайплайнов",
+          communication: "Межфункциональная коммуникация",
+          coordination: "Техническая координация",
+          quality: "Контроль качества",
+        },
 
         languagesTitle: "Языки",
 
@@ -496,7 +506,7 @@ export const translations: Record<Language, Translation> = {
     footer: {
       copyright: "© 2026 Наталия Крайнова",
       tagline: "Spine 2D Animator · Portfolio",
-      back: "← Вернуться к работам",
+      back: "Вернуться к работам",
       navigationTitle: "Навигация",
       contactTitle: "Контакты",
     },
@@ -679,16 +689,16 @@ export const translations: Record<Language, Translation> = {
         eyebrow: "Leadership & Collaboration",
         title: "Management Competencies",
 
-        items: [
-          "Team Leadership",
-          "Workload Management",
-          "Mentoring",
-          "Production Management",
-          "Pipeline Development",
-          "Cross-functional Communication",
-          "Technical Coordination",
-          "Quality Assurance",
-        ],
+        items: {
+          team: "Team Leadership",
+          workload: "Workload Management",
+          mentoring: "Mentoring",
+          production: "Production Management",
+          pipeline: "Pipeline Development",
+          communication: "Cross-functional Communication",
+          coordination: "Technical Coordination",
+          quality: "Quality Assurance",
+        },
         languagesTitle: "Languages",
         languages: [
           {
@@ -814,7 +824,7 @@ export const translations: Record<Language, Translation> = {
     footer: {
       copyright: "© 2026 Natalia Krainova",
       tagline: "Spine 2D Animator · Portfolio",
-      back: "← Back to works",
+      back: "Back to works",
       navigationTitle: "Explore",
       contactTitle: "Connect",
     },

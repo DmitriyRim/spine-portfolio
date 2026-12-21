@@ -35,21 +35,17 @@
   margin-bottom: 11px;
 }
 
-.category-number > span,
-.competency-mark > span,
 .process-line-number > span,
 .process-line-title,
 .skill > span:last-child {
   text-box: trim-both cap alphabetic;
 }
 
-.category-number > span,
-.competency-mark > span,
 .process-line-number > span {
   line-height: 1;
 }
 
-.category-number {
+.category-icon {
   display: grid;
   width: 25px;
   height: 25px;
@@ -59,9 +55,6 @@
   border-radius: 7px;
   background: rgba(197, 216, 154, 0.07);
   color: var(--color-leaf);
-  font-size: 10px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
 .skill-category-heading h3 {
@@ -207,9 +200,6 @@
   border-radius: 9px;
   background: rgba(197, 216, 154, 0.08);
   color: var(--color-leaf);
-  font-size: 9px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
 .languages-block {
@@ -233,10 +223,9 @@
   line-height: 1.4;
 }
 
-.language-leaf {
+.language-icon {
+  display: grid;
   color: var(--color-leaf);
-  font-size: 17px;
-  line-height: 1;
 }
 
 .languages-list {
@@ -437,6 +426,7 @@
 }
 
 .workload-icon {
+  display: grid;
   flex: none;
   color: var(--color-leaf);
 }

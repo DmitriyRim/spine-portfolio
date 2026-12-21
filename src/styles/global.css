@@ -203,12 +203,11 @@ h3 {
   min-width: 0;
 }
 
-.showcase-leaf {
-  width: 42px;
-  height: 42px;
+.showcase-icon {
+  display: grid;
   flex: none;
+  color: var(--color-leaf);
   margin-top: 4px;
-  object-fit: contain;
 }
 
 .showcase-title {

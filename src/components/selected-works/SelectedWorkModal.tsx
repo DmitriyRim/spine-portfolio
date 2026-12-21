@@ -1,3 +1,4 @@
+import { Icon } from "../Icon";
 import { useLayoutEffect, useRef } from "react";
 import { useLanguage } from "../../i18n/useLanguage";
 import { WorkVideo } from "../WorkVideo";
@@ -74,7 +75,7 @@ export function SelectedWorkModal({
           onClick={onClose}
           aria-label={copy.close}
         >
-          ×
+          <Icon name="close" />
         </button>
         <div className="selected-work-modal__video">
           <WorkVideo key={item.id} item={item} />
@@ -87,10 +88,10 @@ export function SelectedWorkModal({
           </div>
           <div className="selected-work-modal__nav">
             <button onClick={() => onNavigate(-1)} aria-label={copy.previous}>
-              ←
+              <Icon name="left" />
             </button>
             <button onClick={() => onNavigate(1)} aria-label={copy.next}>
-              →
+              <Icon name="right" />
             </button>
           </div>
         </div>

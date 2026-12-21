@@ -1,3 +1,4 @@
+import { Icon } from "../components/Icon";
 import { Hero } from "../components/Hero";
 import { Panel } from "../components/Panel";
 import { processSteps, site } from "../data/portfolio";
@@ -20,23 +21,24 @@ export default function AboutPage() {
       >
         {site.email && (
           <a className="btn" href={`mailto:${site.email}`}>
-            {t.about.hero.action} <span aria-hidden="true">↗</span>
+            {t.about.hero.action} <Icon name="diagonal" size={14} />
           </a>
         )}
       </Hero>
 
       <section className="section about-grid about-grid--skills">
         <Panel
+          icon="feather"
           eyebrow={t.about.skills.eyebrow}
           title={t.about.skills.title}
           className="technical-skills-panel"
         >
           <div className="technical-skills">
-            {t.about.skills.categories.map((category, index) => (
+            {t.about.skills.categories.map((category) => (
               <div className="skill-category" key={category.id}>
                 <div className="skill-category-heading">
-                  <span className="category-number">
-                    <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span className="category-icon">
+                    <Icon name={category.id} />
                   </span>
 
                   <h3>{category.title}</h3>
@@ -46,14 +48,7 @@ export default function AboutPage() {
                   {category.items.map((item) => (
                     <span className="skill" key={item}>
                       <span className="skill-mark" aria-hidden="true">
-                        <svg
-                          width="10"
-                          height="10"
-                          viewBox="0 0 10 10"
-                          fill="currentColor"
-                        >
-                          <path d="M5 0Q5.7 4.3 10 5Q5.7 5.7 5 10Q4.3 5.7 0 5Q4.3 4.3 5 0Z" />
-                        </svg>
+                        <Icon name="leaf" size={13} />
                       </span>
                       <span>{item}</span>
                     </span>
@@ -68,15 +63,19 @@ export default function AboutPage() {
           </div>
         </Panel>
         <Panel
+          icon="tree"
           eyebrow={t.about.competencies.eyebrow}
           title={t.about.competencies.title}
           className="competencies-panel"
         >
           <div className="competency-list">
-            {t.about.competencies.items.map((item, index) => (
-              <div className="competency-item" key={item}>
+            {Object.entries(t.about.competencies.items).map(([id, item]) => (
+              <div className="competency-item" key={id}>
                 <span className="competency-mark" aria-hidden="true">
-                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <Icon
+                    name={id as keyof typeof t.about.competencies.items}
+                    size={17}
+                  />
                 </span>
 
                 <span>{item}</span>
@@ -86,8 +85,8 @@ export default function AboutPage() {
 
           <div className="languages-block">
             <div className="languages-heading">
-              <span className="language-leaf" aria-hidden="true">
-                ✦
+              <span className="language-icon">
+                <Icon name="language" size={18} />
               </span>
               <h3>{t.about.competencies.languagesTitle}</h3>
             </div>
@@ -106,6 +105,7 @@ export default function AboutPage() {
       </section>
       <section className="section about-grid about-grid--details">
         <Panel
+          icon="compass"
           eyebrow={t.about.experience.eyebrow}
           title={t.about.experience.title}
           className="experience-panel"
@@ -119,8 +119,8 @@ export default function AboutPage() {
                 </span>
               </div>
 
-              <span className="company-mark" aria-hidden="true">
-                ✦
+              <span className="company-mark">
+                <Icon name="engines" size={19} />
               </span>
             </header>
 
@@ -142,7 +142,9 @@ export default function AboutPage() {
 
                   {position.workload && (
                     <div className="workload-note">
-                      <span className="workload-icon">✦</span>
+                      <span className="workload-icon">
+                        <Icon name="workload" size={14} />
+                      </span>
                       <span>
                         <b>
                           {language === "ru"
@@ -182,6 +184,7 @@ export default function AboutPage() {
         </Panel>
 
         <Panel
+          icon="scroll"
           eyebrow={t.about.recommendation.eyebrow}
           title={t.about.recommendation.title}
           className="recommendation-panel"
@@ -257,7 +260,7 @@ export default function AboutPage() {
                     rel="noreferrer"
                   >
                     {t.about.recommendation.action}
-                    <span aria-hidden="true">↗</span>
+                    <Icon name="diagonal" size={14} />
                   </a>
                   <span className="recommendation-file-note">
                     {t.about.recommendation.fileNote}

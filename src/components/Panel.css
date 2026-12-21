@@ -18,11 +18,10 @@
   margin-bottom: 19px;
 }
 
-.panel-leaf {
-  width: 23px;
-  height: 23px;
-  object-fit: contain;
+.panel-icon {
+  display: grid;
   flex: none;
+  color: var(--color-leaf);
 }
 
 .panel-heading-copy h2 {
@@ -32,11 +31,11 @@
   font-size: clamp(21px, 2.2vw, 27px);
   font-weight: 600;
   line-height: 1.1;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .panel-rule {
-  width: 100%;
+  flex: 1;
   height: 1px;
   margin-left: 4px;
   background: linear-gradient(90deg, rgba(197, 216, 154, 0.25), transparent);
