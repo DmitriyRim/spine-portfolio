@@ -26,10 +26,12 @@ export function SelectedWorkModal({
     const previousOverflow = document.body.style.overflow;
     const trigger = document.activeElement;
     dialog.showModal();
+    document.dispatchEvent(new Event("portfolio:dialogchange"));
     dialog.querySelector("button")?.focus();
     document.body.style.overflow = "hidden";
     return () => {
       dialog.close();
+      document.dispatchEvent(new Event("portfolio:dialogchange"));
       document.body.style.overflow = previousOverflow;
       if (trigger instanceof HTMLElement)
         trigger.focus({ preventScroll: true });

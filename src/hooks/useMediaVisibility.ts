@@ -2,7 +2,7 @@ import { useEffect, useState, type RefObject } from "react";
 
 export function useMediaVisibility(
   ref: RefObject<HTMLElement>,
-  preview = false,
+  decorative = false,
 ) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -16,7 +16,7 @@ export function useMediaVisibility(
         inView &&
           !document.hidden &&
           (!modal || modal.contains(node)) &&
-          !(preview && motion.matches),
+          !(decorative && motion.matches),
       );
     };
     const observer = new IntersectionObserver(([entry]) => {
@@ -25,14 +25,14 @@ export function useMediaVisibility(
     });
     observer.observe(node);
     document.addEventListener("visibilitychange", update);
-    document.addEventListener("toggle", update, true);
+    document.addEventListener("portfolio:dialogchange", update, true);
     motion.addEventListener("change", update);
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", update);
-      document.removeEventListener("toggle", update, true);
+      document.removeEventListener("portfolio:dialogchange", update, true);
       motion.removeEventListener("change", update);
     };
-  }, [ref, preview]);
+  }, [ref, decorative]);
   return visible;
 }
