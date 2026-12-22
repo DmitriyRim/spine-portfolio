@@ -2,7 +2,7 @@ import { Link, NavLink } from "react-router-dom";
 import { site } from "../data/portfolio";
 import { useLanguage } from "../i18n/useLanguage";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import leafMark from "../assets/logo.png";
+import logo from "../assets/lantern.png";
 import "./Header.css";
 
 export function Header() {
@@ -11,7 +11,7 @@ export function Header() {
   return (
     <header className="site-header">
       <Link className="brand" to="/" aria-label={t.brand.name}>
-        <img className="brand-mark" src={leafMark} alt="" />
+        <img className="brand-mark" src={logo} alt="" />
         <span className="sr-only">{t.brand.name}</span>
       </Link>
 

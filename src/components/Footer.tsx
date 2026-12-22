@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { site } from "../data/portfolio";
 import { useLanguage } from "../i18n/useLanguage";
-import leafMark from "../assets/generated/leaf-heading-marker.webp";
+import logo from "../assets/lantern.png";
 import "./Footer.css";
 
 function MailIcon() {
@@ -47,7 +47,7 @@ export function Footer() {
               to="/"
               aria-label={t.brand.name}
             >
-              <img src={leafMark} alt="" />
+              <img src={logo} alt="" />
             </Link>
             <div className="site-footer__brand-copy">
               <Link className="site-footer__brand-name" to="/">
