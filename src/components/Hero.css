@@ -111,17 +111,19 @@
 }
 
 .hero--about {
-  --workshop-bg: #10251f;
-  background: var(--workshop-bg);
+  background-position: right center;
 }
 
 .hero--about::before {
-  inset: auto 0 0;
-  aspect-ratio: 3;
   background:
-    linear-gradient(180deg, var(--workshop-bg), transparent 24%),
-    linear-gradient(90deg, #0b1c1bcc 42%, #0b1c1b99 54%, #0b1c1b11 74%),
-    var(--hero-image) right bottom / cover no-repeat;
+    linear-gradient(180deg, #071715cc, #071715a6 62px, transparent 155px),
+    linear-gradient(
+      90deg,
+      #0b1c1be6 12%,
+      #0b1c1bd9 44%,
+      #0b1c1bb3 56%,
+      transparent 78%
+    );
 }
 
 .hero--about .hero-content {
@@ -165,19 +167,17 @@
 
 @media (max-width: 900px) {
   .hero--about {
-    --scene-height: min(58vw, 300px);
+    background-position: 87% center;
   }
 
   .hero--about::before {
-    aspect-ratio: auto;
-    height: var(--scene-height);
-    background:
-      linear-gradient(180deg, var(--workshop-bg) 5%, transparent 36%),
-      var(--hero-image) right bottom / cover no-repeat;
-  }
-
-  .hero--about .hero-inner {
-    padding-bottom: var(--scene-height);
+    background: linear-gradient(
+      180deg,
+      #071715b8,
+      #071715d9 42%,
+      #071715de 78%,
+      #07171580
+    );
   }
 
   .hero--about .hero-content {
