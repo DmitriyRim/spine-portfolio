@@ -1,6 +1,6 @@
 import { VideoPreview } from "../VideoPreview";
 import { useLanguage } from "../../i18n/useLanguage";
-import leafMark from "../../assets/generated/leaf-heading-marker.webp";
+import leafMark from "../../assets/generated/leaf-small.webp";
 import type { MediaItem } from "../../data/media";
 
 interface Props {

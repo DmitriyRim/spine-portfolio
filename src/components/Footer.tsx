@@ -2,7 +2,7 @@ import { LinkedInIcon } from "./LinkedInIcon";
 import { Link, useLocation } from "react-router-dom";
 import { site } from "../data/portfolio";
 import { useLanguage } from "../i18n/useLanguage";
-import logo from "../assets/lantern.png";
+import logo from "../assets/lantern-small.webp";
 import "./Footer.css";
 
 function MailIcon() {

@@ -200,6 +200,7 @@
 @media (max-width: 560px) {
   .hero--home {
     min-height: 420px;
+    background-image: url("../assets/generated/hero-mobile.webp");
     background-position: 58% center;
   }
 

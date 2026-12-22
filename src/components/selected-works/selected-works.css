@@ -373,3 +373,9 @@
     transform: none;
   }
 }
+
+@media (max-width: 560px) {
+  .selected-works::before {
+    background-image: url("../../assets/generated/hero-mobile.webp");
+  }
+}

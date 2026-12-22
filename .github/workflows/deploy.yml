@@ -44,12 +44,11 @@ jobs:
       - name: Build site
         run: npm run build
 
-      - name: Verify build output and add SPA fallback
+      - name: Verify build output
         run: |
           test -f dist/index.html
-          mkdir -p dist/about
-          cp dist/index.html dist/about/index.html
-          cp dist/index.html dist/404.html
+          test -f dist/about/index.html
+          test -f dist/404.html
           echo "Build output is ready:"
           find dist -maxdepth 2 -type f | sort | head -80
 

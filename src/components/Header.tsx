@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { site } from "../data/portfolio";
 import { useLanguage } from "../i18n/useLanguage";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import logo from "../assets/lantern.png";
+import logo from "../assets/lantern-small.webp";
 import "./Header.css";
 
 export function Header() {
