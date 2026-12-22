@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   MeshAttachment,
   SkeletonBounds,
@@ -34,13 +34,23 @@ function hitScarab(player: SpinePlayer, x: number, y: number) {
   });
 }
 
-export default function ScarabPlayer({ onFailure }: { onFailure: () => void }) {
+export default function ScarabPlayer({
+  active,
+  onFailure,
+  children,
+}: {
+  active: boolean;
+  onFailure: () => void;
+  children: ReactNode;
+}) {
+  const [ready, setReady] = useState(false);
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<SpinePlayer | null>(null);
   const { language } = useLanguage();
 
   useEffect(() => {
     if (!host.current) return;
+    let drawn = false;
     const instance = new SpinePlayer(host.current, {
       skeleton: asset + ".json",
       atlas: asset + ".atlas",
@@ -51,9 +61,17 @@ export default function ScarabPlayer({ onFailure }: { onFailure: () => void }) {
       backgroundColor: "#00000000",
       preserveDrawingBuffer: false,
       showControls: false,
+      showLoading: false,
+      draw: () => {
+        if (!drawn) {
+          drawn = true;
+          setReady(true);
+        }
+      },
       interactive: false,
       error: onFailure,
     });
+    instance.stopRendering();
     player.current = instance;
     return () => {
       player.current = null;
@@ -61,10 +79,27 @@ export default function ScarabPlayer({ onFailure }: { onFailure: () => void }) {
     };
   }, [onFailure]);
 
+  useEffect(() => {
+    const instance = player.current;
+    if (!active || !instance) return;
+    // Let the last queued Spine frame finish before restarting its render loop.
+    const frame = requestAnimationFrame(() => instance.startRendering());
+    return () => {
+      cancelAnimationFrame(frame);
+      instance.stopRendering();
+    };
+  }, [active]);
+
   return (
     <>
-      <div className="scarab-player__stage" ref={host} />
+      {!ready && children}
+      <div
+        className="scarab-player__stage"
+        style={{ visibility: ready ? "visible" : "hidden" }}
+        ref={host}
+      />
       <button
+        disabled={!ready}
         type="button"
         className="scarab-player__trigger"
         aria-label={

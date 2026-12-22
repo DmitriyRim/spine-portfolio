@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../i18n/useLanguage";
 import { WorkVideo } from "./WorkVideo";
 import { VideoPreview } from "./VideoPreview";
-import { useMediaVisibility } from "../hooks/useMediaVisibility";
+import { useMediaState } from "../hooks/useMediaVisibility";
 import { animationItems } from "../data/animations.data";
 import type { MediaItem } from "../data/media";
 import { ShowcaseHeading } from "./ShowcaseHeading";
@@ -34,7 +34,7 @@ export default function AnimationShowroom() {
   const [activeFilter, setActiveFilter] = useState<Filter>("all");
   const [activeId, setActiveId] = useState<string | null>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const showScarab = useMediaVisibility(stage, true);
+  const scarab = useMediaState(stage, true);
   const trackRef = useRef<HTMLDivElement>(null);
   const activeThumbRef = useRef<HTMLButtonElement>(null);
 
@@ -121,7 +121,7 @@ export default function AnimationShowroom() {
             ))}
           </div>
           <div ref={stage} className="scarab-player">
-            <ScarabStage active={showScarab} />
+            <ScarabStage active={scarab.visible} started={scarab.started} />
           </div>
         </div>
 

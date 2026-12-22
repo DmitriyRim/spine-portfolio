@@ -12,7 +12,10 @@ const still = (
 );
 
 // Isolate failures in the optional WebGL runtime and its lazy import.
-export class ScarabStage extends Component<{ active: boolean }> {
+export class ScarabStage extends Component<{
+  active: boolean;
+  started: boolean;
+}> {
   state = { failed: false };
 
   static getDerivedStateFromError() {
@@ -22,10 +25,12 @@ export class ScarabStage extends Component<{ active: boolean }> {
   private onFailure = () => this.setState({ failed: true });
 
   render() {
-    if (!this.state.failed && this.props.active)
+    if (!this.state.failed && this.props.started)
       return (
-        <Suspense fallback={null}>
-          <ScarabPlayer onFailure={this.onFailure} />
+        <Suspense fallback={still}>
+          <ScarabPlayer active={this.props.active} onFailure={this.onFailure}>
+            {still}
+          </ScarabPlayer>
         </Suspense>
       );
     return still;

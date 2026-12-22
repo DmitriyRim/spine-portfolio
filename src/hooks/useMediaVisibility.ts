@@ -4,7 +4,14 @@ export function useMediaVisibility(
   ref: RefObject<HTMLElement>,
   decorative = false,
 ) {
-  const [visible, setVisible] = useState(false);
+  return useMediaState(ref, decorative).visible;
+}
+
+export function useMediaState(
+  ref: RefObject<HTMLElement>,
+  decorative: boolean,
+) {
+  const [state, setState] = useState({ visible: false, started: false });
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
@@ -12,12 +19,18 @@ export function useMediaVisibility(
     let inView = false;
     const update = () => {
       const modal = document.querySelector("dialog[open]");
-      setVisible(
+      const reduced = decorative && motion.matches;
+      const visible =
         inView &&
-          !document.hidden &&
-          (!modal || modal.contains(node)) &&
-          !(decorative && motion.matches),
-      );
+        !document.hidden &&
+        (!modal || modal.contains(node)) &&
+        !reduced;
+      setState((previous) => {
+        const started = visible || (previous.started && !reduced);
+        return previous.visible === visible && previous.started === started
+          ? previous
+          : { visible, started };
+      });
     };
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
@@ -34,5 +47,5 @@ export function useMediaVisibility(
       motion.removeEventListener("change", update);
     };
   }, [ref, decorative]);
-  return visible;
+  return state;
 }
