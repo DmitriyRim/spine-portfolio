@@ -1,18 +1,18 @@
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("./");
+  await page.goto("./", { waitUntil: "domcontentloaded" });
 });
 
 test("language persists across reloads and routes", async ({ page }) => {
   await page.getByRole("button", { name: "RU", exact: true }).click();
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("html")).toHaveAttribute("lang", "ru");
   await page.locator("footer").getByRole("link", { name: "Обо мне" }).click();
   await expect(page.locator("h1")).toHaveText("Наталия Крайнова");
   await page.getByRole("button", { name: "EN", exact: true }).click();
   await expect(page.locator("h1")).toHaveText("Natalia Krainova");
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.getByRole("link", { name: "Back to works" }).click();
   await expect(page.locator("#selected-works")).toBeInViewport();
@@ -96,4 +96,55 @@ test("an HTML response for a video can be retried", async ({ page }) => {
         .evaluate((v: HTMLVideoElement) => v.currentTime),
     )
     .toBeGreaterThan(0);
+});
+
+test("visible previews resume after closing a work", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const card = page.locator(".selected-work-card button").first();
+  await card.scrollIntoViewIfNeeded();
+  const preview = card.locator("video");
+  await expect(preview).toHaveJSProperty("paused", false);
+  await card.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(preview).toHaveJSProperty("paused", true);
+  await page.keyboard.press("Escape");
+  await expect(preview).toHaveJSProperty("paused", false);
+});
+
+test("reduced motion keeps the scarab static", async ({ page }) => {
+  expect(
+    await page.evaluate(
+      () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+    ),
+  ).toBe(true);
+  const stage = page.locator(".scarab-player");
+  await stage.scrollIntoViewIfNeeded();
+  await expect(stage.locator("img")).toBeVisible();
+  await expect(stage.locator("canvas")).toHaveCount(0);
+  await expect(page.locator(".selected-work-card video[src]")).toHaveCount(0);
+});
+
+test("Russian About headings fit inside their panels", async ({ page }) => {
+  await page.getByRole("button", { name: "RU", exact: true }).click();
+  await page.locator("header a[href$='about']").click();
+  await expect(page.locator(".competencies-panel h2")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 851, 900, 960, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    const overflowing = await page
+      .locator(".panel-heading h2")
+      .evaluateAll((headings) =>
+        headings
+          .filter((heading) => {
+            const range = document.createRange();
+            range.selectNodeContents(heading);
+            return (
+              range.getBoundingClientRect().right >
+              heading.closest(".panel")!.getBoundingClientRect().right
+            );
+          })
+          .map((heading) => heading.textContent),
+      );
+    expect(overflowing, String(width)).toEqual([]);
+  }
 });

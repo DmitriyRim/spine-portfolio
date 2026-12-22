@@ -7,7 +7,12 @@ const baseURL = new URL(
 
 export default defineConfig({
   testDir: "./tests",
-  use: { baseURL, channel: "chrome", locale: "en-US", reducedMotion: "reduce" },
+  use: {
+    baseURL,
+    channel: "chrome",
+    locale: "en-US",
+    contextOptions: { reducedMotion: "reduce" },
+  },
   webServer: {
     command: "npm run preview -- --host 127.0.0.1 --port 4173 --strictPort",
     url: baseURL,

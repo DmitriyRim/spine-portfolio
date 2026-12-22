@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 test.use({
   launchOptions: { args: ["--disable-webgl"] },
-  reducedMotion: "no-preference",
+  contextOptions: { reducedMotion: "no-preference" },
 });
 test("the gallery stays usable when the player fails", async ({ page }) => {
   await page.goto("./", { waitUntil: "domcontentloaded" });
