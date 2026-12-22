@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../i18n/useLanguage";
 import { WorkVideo } from "./WorkVideo";
 import { VideoPreview } from "./VideoPreview";
@@ -6,9 +6,8 @@ import { useMediaVisibility } from "../hooks/useMediaVisibility";
 import { animationItems } from "../data/animations.data";
 import type { MediaItem } from "../data/media";
 import { ShowcaseHeading } from "./ShowcaseHeading";
+import { ScarabStage } from "./ScarabStage";
 import "./animation-showroom.css";
-
-const ScarabPlayer = lazy(() => import("./ScarabPlayer"));
 
 const filterOrder = [
   "all",
@@ -35,7 +34,7 @@ export default function AnimationShowroom() {
   const [activeFilter, setActiveFilter] = useState<Filter>("all");
   const [activeId, setActiveId] = useState<string | null>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const showScarab = useMediaVisibility(stage);
+  const showScarab = useMediaVisibility(stage, true);
   const trackRef = useRef<HTMLDivElement>(null);
   const activeThumbRef = useRef<HTMLButtonElement>(null);
 
@@ -122,11 +121,7 @@ export default function AnimationShowroom() {
             ))}
           </div>
           <div ref={stage} className="scarab-player">
-            {showScarab && (
-              <Suspense fallback={null}>
-                <ScarabPlayer />
-              </Suspense>
-            )}
+            <ScarabStage active={showScarab} />
           </div>
         </div>
 

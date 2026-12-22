@@ -34,7 +34,7 @@ function hitScarab(player: SpinePlayer, x: number, y: number) {
   });
 }
 
-export default function ScarabPlayer() {
+export default function ScarabPlayer({ onFailure }: { onFailure: () => void }) {
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<SpinePlayer | null>(null);
   const { language } = useLanguage();
@@ -52,13 +52,14 @@ export default function ScarabPlayer() {
       preserveDrawingBuffer: false,
       showControls: false,
       interactive: false,
+      error: onFailure,
     });
     player.current = instance;
     return () => {
       player.current = null;
       instance.dispose();
     };
-  }, []);
+  }, [onFailure]);
 
   return (
     <>
