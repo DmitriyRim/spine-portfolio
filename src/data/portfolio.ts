@@ -15,7 +15,11 @@ export const site: {
   email?: string;
   linkedin?: string;
   recommendationUrl?: string;
-} = {};
+} = {
+  // Temporary contacts for layout previews. Replace before publication.
+  email: "hello@example.com",
+  linkedin: "https://www.linkedin.com/",
+};
 
 export const processSteps: ProcessStep[] = [
   {
