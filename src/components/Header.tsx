@@ -1,3 +1,4 @@
+import { LinkedInIcon } from "./LinkedInIcon";
 import { Link, NavLink } from "react-router-dom";
 import { site } from "../data/portfolio";
 import { useLanguage } from "../i18n/useLanguage";
@@ -54,7 +55,7 @@ export function Header() {
                 rel="noreferrer"
                 aria-label={t.header.linkedinLabel}
               >
-                <span aria-hidden="true">in</span>
+                <LinkedInIcon />
               </a>
             )}
           </div>

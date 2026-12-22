@@ -107,12 +107,6 @@
   stroke-width: 1.8;
 }
 
-.icon-link span {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.07em;
-}
-
 .icon-link:hover {
   transform: translateY(-2px);
   border-color: rgba(197, 216, 154, 0.35);
