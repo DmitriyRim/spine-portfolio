@@ -13,6 +13,16 @@ function MailIcon() {
   );
 }
 
+function LinkedInIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+      <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none" />
+      <path d="M8 11v5.5M11.5 11v5.5m0-3a2.5 2.5 0 0 1 5 0v3" />
+    </svg>
+  );
+}
+
 function ExternalArrow() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -85,7 +95,10 @@ export function Footer() {
             <div className="site-footer__contact">
               <h2>{t.footer.contactTitle}</h2>
               {site.email ? (
-                <a className="site-footer__email" href={`mailto:${site.email}`}>
+                <a
+                  className="site-footer__contact-link"
+                  href={`mailto:${site.email}`}
+                >
                   <MailIcon />
                   <span>{site.email}</span>
                 </a>
@@ -93,12 +106,13 @@ export function Footer() {
 
               {site.linkedin && (
                 <a
-                  className="site-footer__email"
+                  className="site-footer__contact-link"
                   href={site.linkedin}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  LinkedIn <ExternalArrow />
+                  <LinkedInIcon />
+                  <span>LinkedIn</span>
                 </a>
               )}
             </div>
