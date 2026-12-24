@@ -16,9 +16,8 @@ export const site: {
   linkedin?: string;
   recommendationUrl?: string;
 } = {
-  // Temporary contacts for layout previews. Replace before publication.
-  email: "hello@example.com",
-  linkedin: "https://www.linkedin.com/",
+  email: "mideayaa@gmail.com",
+  linkedin: "https://www.linkedin.com/in/natalia-krainova-38236741a/",
 };
 
 export const processSteps: ProcessStep[] = [
